@@ -12,7 +12,7 @@ Analyze the personal-data (GDPR) export you can request from XPENG: trips, consu
 ## English
 
 ### What it is
-A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested on the XPENG P7+ RWD and G6 Performance AWD.
+A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested so far on the XPENG P7+ RWD and the G6 Performance AWD (2025 facelift) — see [Models](#models).
 
 **What you can see:**
 - **Trips:** distance, consumption, regeneration and speeds. Plus a per-trip analysis with charts of speed, power, torque, motor rpm and battery, by time or by distance.
@@ -35,12 +35,16 @@ All instructions are also inside the app, under the “?” button.
 **Your data never leaves your computer, even when you run the app from the link.** Files are read and processed in your browser, and results are stored only there. GitHub only serves the program files. Your original ZIP files are never changed.
 
 ### Models
-| Model | Code in the file | Battery (spec) |
-|---|---|---|
-| XPENG P7+ RWD | `F57a` | 74.9 kWh |
-| XPENG G6 Performance AWD | `F30b` | 80.8 kWh |
+Supported so far — only the models whose real exports the tool was built and tested on:
 
-Other models: the profile is detected from the column names. Check the battery capacity on the “Vehicle profiles” tab.
+| Model | Code in the file | Battery (spec) | Status |
+|---|---|---|---|
+| XPENG P7+ RWD | `F57a` | 74.9 kWh | ✅ tested |
+| XPENG G6 Performance AWD (2025 facelift) | `F30b` | 80.8 kWh | ✅ tested |
+
+**Other models and versions** (e.g. the G6 before the facelift, G6 RWD, G9, X9, P7, MONA M03) **are not tested yet.** XPENG probably uses the same export format, so they may already work: the app then uses the closest profile, and you should set your battery capacity on the “Vehicle profiles” tab. Results may be less accurate until the model is added.
+
+**Help add your model:** more models can be added from real exports. Open an [issue](https://github.com/yeudas/XpengDataAnalyzer/issues) with the model, version / year and the battery capacity from the spec sheet. A sample export helps most, but it contains your car's VIN — **don't attach it to a public issue**; ask in the issue and we'll find a private way to share it.
 
 ### Browsers
 Edge and Chrome: everything works, including remembering the data folder. Firefox and Safari: work through choosing files.
@@ -70,7 +74,7 @@ These are calculations and estimates from the raw data, not official XPENG figur
 > **לא רשמי — זה לא מוצר של XPENG.** זה פרויקט עצמאי של משתמשים, שאינו קשור ל-XPENG, ואינו מאושר או נתמך על ידה. הניתוחים הם הערכות **ועלולות להיות בהם טעויות**. השתמשו בהם בזהירות. ראו „הסתייגות” בהמשך.
 
 ### מה זה
-כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. נבדק על XPENG P7+ RWD ועל G6 Performance AWD.
+כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. נבדק עד עכשיו על XPENG P7+ RWD ועל G6 Performance AWD (אחרי מתיחת הפנים, 2025). ראו „דגמים”.
 
 **מה אפשר לראות:**
 - **נסיעות:** מרחק, צריכה, רגנרציה ומהירויות. בנוסף, ניתוח של כל נסיעה בנפרד, עם גרפים של מהירות, הספק, מומנט, סיבובי מנוע וסוללה, לפי זמן או לפי ק"מ.
@@ -93,12 +97,16 @@ These are calculations and estimates from the raw data, not official XPENG figur
 **הנתונים לא עולים לשום מקום, גם כשמריצים מהקישור.** הקבצים נקראים ומעובדים בדפדפן שלכם, והתוצאות נשמרות רק אצלכם. GitHub רק מגיש את קובצי התוכנה. קובצי ה-ZIP המקוריים לא משתנים.
 
 ### דגמים
-| דגם | קוד בקובץ | קיבולת סוללה (מפרט) |
-|---|---|---|
-| XPENG P7+ RWD | `F57a` | 74.9 קוט"ש |
-| XPENG G6 Performance AWD | `F30b` | 80.8 קוט"ש |
+נתמכים כרגע רק הדגמים שהכלי נבנה ונבדק על קבצים אמיתיים שלהם:
 
-לדגמים אחרים: הפרופיל מזוהה לפי שמות העמודות. בדקו את הקיבולת בלשונית „פרופילי רכב”.
+| דגם | קוד בקובץ | קיבולת סוללה (מפרט) | מצב |
+|---|---|---|---|
+| XPENG P7+ RWD | `F57a` | 74.9 קוט"ש | ✅ נבדק |
+| XPENG G6 Performance AWD (אחרי מתיחת הפנים, 2025) | `F30b` | 80.8 קוט"ש | ✅ נבדק |
+
+**דגמים וגרסאות אחרים** (למשל G6 לפני מתיחת הפנים, G6 RWD, ‏G9, ‏X9, ‏P7, ‏MONA M03) **עדיין לא נבדקו.** סביר ש-XPENG משתמשת באותו פורמט, ולכן ייתכן שהם כבר עובדים: האפליקציה תשתמש בפרופיל הקרוב ביותר, ואז כדאי לעדכן את קיבולת הסוללה בלשונית „פרופילי רכב”. עד שהדגם יתווסף, התוצאות עלולות להיות פחות מדויקות.
+
+**רוצים שהדגם שלכם יתווסף?** אפשר להוסיף דגמים נוספים מתוך קבצים אמיתיים. פתחו [issue](https://github.com/yeudas/XpengDataAnalyzer/issues) עם הדגם, הגרסה או שנת הייצור, וקיבולת הסוללה מהמפרט. הכי עוזר קובץ ייצוא לדוגמה, אבל יש בו את מספר השלדה (VIN) של הרכב, ולכן **אל תצרפו אותו ל-issue ציבורי**. בקשו ב-issue, ונמצא דרך פרטית להעביר אותו.
 
 ### דפדפנים
 Edge ו-Chrome: הכול עובד, כולל זכירת תיקיית הנתונים. Firefox ו-Safari: עובד דרך בחירת קבצים.
