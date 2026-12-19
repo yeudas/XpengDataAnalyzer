@@ -4,6 +4,9 @@
 
 Analyze the personal-data (GDPR) export you can request from XPENG: trips, consumption, charging, energy lost while parked, sentry, tires, driving style and motor power. Hebrew and English, dark and light theme.
 
+> [!WARNING]
+> **Unofficial — not an XPENG product.** This is an independent, community project. It is not affiliated with, endorsed by or supported by XPENG. The analyses are estimates and **may contain errors** — use them with care. See [Disclaimer](#disclaimer).
+
 ## English
 
 ### What it is
@@ -50,9 +53,19 @@ By a fixed algorithm, with no AI:
 The full details are in the in-app help, and the [column guide](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html) explains every column in the export.
 These are calculations and estimates from the raw data, not official XPENG figures.
 
+### Disclaimer
+- **Unofficial.** This tool is not made, endorsed or supported by XPENG. “XPENG” and the model names belong to their owners and are used only to describe which data the tool reads.
+- **Inferred, not documented.** XPENG does not document the columns in its data export. Their meaning, units, sign conventions and “invalid” values were worked out from real exports and may be wrong for some cars, or change in future exports.
+- **Estimates that may contain errors.** Energy, consumption, parked loss, sentry detection, tire checks, motor power and battery capacity are computed by heuristics. Treat them as indications, not measurements, and check anything surprising.
+- **Don't rely on it for important decisions:** safety, warranty or service claims, purchases, legal or financial matters. For those, ask XPENG or a qualified technician.
+- Provided “as is”, without any warranty (MIT License).
+
 <div dir="rtl">
 
 ## עברית
+
+> [!WARNING]
+> **לא רשמי — זה לא מוצר של XPENG.** זה פרויקט עצמאי של משתמשים, שאינו קשור ל-XPENG, ואינו מאושר או נתמך על ידה. הניתוחים הם הערכות **ועלולות להיות בהם טעויות**. השתמשו בהם בזהירות. ראו „הסתייגות” בהמשך.
 
 ### מה זה
 כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. נבדק על XPENG P7+ RWD ועל G6 Performance AWD.
@@ -97,6 +110,13 @@ Edge ו-Chrome: הכול עובד, כולל זכירת תיקיית הנתוני
 
 הפירוט המלא נמצא בעזרה, ומה כל עמודה בקובץ אומרת מוסבר ב[מדריך העמודות](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html).
 אלה חישובים והערכות מתוך הנתונים הגולמיים, לא נתונים רשמיים של XPENG.
+
+### הסתייגות
+- **לא רשמי.** הכלי לא נבנה על ידי XPENG, והיא לא אישרה אותו ולא תומכת בו. השם „XPENG” ושמות הדגמים שייכים לבעליהם, ומופיעים רק כדי לתאר אילו נתונים הכלי קורא.
+- **פענוח, לא תיעוד.** XPENG לא מפרסמת תיעוד לעמודות בקובץ הנתונים. המשמעות, היחידות, כיווני הסימן והערכים הלא תקינים הוסקו מקבצים אמיתיים, וייתכן שהם שגויים בחלק מהרכבים או ישתנו בקבצים עתידיים.
+- **הערכות שעלולות להיות בהן טעויות.** אנרגיה, צריכה, איבוד בחניה, זיהוי זקיף, בדיקת צמיגים, הספק מנועים וקיבולת סוללה מחושבים בכללי אצבע. התייחסו אליהם כאל הערכה ולא כאל מדידה, ובדקו כל תוצאה שנראית חריגה.
+- **אל תסתמכו עליו בהחלטות חשובות:** בטיחות, טענות אחריות או שירות, רכישה, או עניינים משפטיים וכספיים. בשביל אלה פנו ל-XPENG או לטכנאי מוסמך.
+- התוכנה מסופקת „כמות שהיא” (AS IS), ללא אחריות מכל סוג (רישיון MIT).
 
 </div>
 
