@@ -4,6 +4,52 @@
 
 Analyze the personal-data (GDPR) export you can request from XPENG: trips, consumption, charging, energy lost while parked, sentry, tires, driving style and motor power. Hebrew and English, dark and light theme.
 
+## English
+
+### What it is
+A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested on the XPENG P7+ RWD and G6 Performance AWD.
+
+**What you can see:**
+- **Trips:** distance, consumption, regeneration and speeds. Plus a per-trip analysis with charts of speed, power, torque, motor rpm and battery, by time or by distance.
+- **Charging:** every session, energy from the charger and into the battery, charging efficiency.
+- **Standby & sentry:** energy lost while parked, per night and by hour of day, and when the car never falls asleep.
+- **Motors:** mechanical power per motor, and the front / rear split on AWD cars.
+- **Tires and driving style:** daily cold pressure and a slow-leak check; hard braking and acceleration, accelerator pedal, door opens.
+- **Comparing periods:** for example before and after a software update.
+
+### Getting started
+1. Ask XPENG for a copy of your personal data (GDPR request). You get a ZIP file. **Don't extract it.**
+2. Open the app in one of two ways:
+   - **[Run it in your browser](https://yeudas.github.io/XpengDataAnalyzer/)**, or
+   - **[Download it](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**, extract, and double-click `index.html`. This way it also works without internet.
+3. On the “Data & import” tab click “Add folder…” and choose the folder with the ZIP files.
+
+All instructions are also inside the app, under the “?” button.
+
+### Privacy
+**Your data never leaves your computer, even when you run the app from the link.** Files are read and processed in your browser, and results are stored only there. GitHub only serves the program files. Your original ZIP files are never changed.
+
+### Models
+| Model | Code in the file | Battery (spec) |
+|---|---|---|
+| XPENG P7+ RWD | `F57a` | 74.9 kWh |
+| XPENG G6 Performance AWD | `F30b` | 80.8 kWh |
+
+Other models: the profile is detected from the column names. Check the battery capacity on the “Vehicle profiles” tab.
+
+### Browsers
+Edge and Chrome: everything works, including remembering the data folder. Firefox and Safari: work through choosing files.
+
+### How it is calculated
+By a fixed algorithm, with no AI:
+- **Energy:** voltage × current, every second.
+- **Distance:** the integral of speed.
+- **Asleep:** no data for more than 5 minutes.
+- **Sentry:** awake while parked for 2.5 hours or more without sleeping.
+
+The full details are in the in-app help, and the [column guide](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html) explains every column in the export.
+These are calculations and estimates from the raw data, not official XPENG figures.
+
 <div dir="rtl">
 
 ## עברית
@@ -53,52 +99,6 @@ Edge ו-Chrome: הכול עובד, כולל זכירת תיקיית הנתוני
 אלה חישובים והערכות מתוך הנתונים הגולמיים, לא נתונים רשמיים של XPENG.
 
 </div>
-
-## English
-
-### What it is
-A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested on the XPENG P7+ RWD and G6 Performance AWD.
-
-**What you can see:**
-- **Trips:** distance, consumption, regeneration and speeds. Plus a per-trip analysis with charts of speed, power, torque, motor rpm and battery, by time or by distance.
-- **Charging:** every session, energy from the charger and into the battery, charging efficiency.
-- **Standby & sentry:** energy lost while parked, per night and by hour of day, and when the car never falls asleep.
-- **Motors:** mechanical power per motor, and the front / rear split on AWD cars.
-- **Tires and driving style:** daily cold pressure and a slow-leak check; hard braking and acceleration, accelerator pedal, door opens.
-- **Comparing periods:** for example before and after a software update.
-
-### Getting started
-1. Ask XPENG for a copy of your personal data (GDPR request). You get a ZIP file. **Don't extract it.**
-2. Open the app in one of two ways:
-   - **[Run it in your browser](https://yeudas.github.io/XpengDataAnalyzer/)**, or
-   - **[Download it](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**, extract, and double-click `index.html`. This way it also works without internet.
-3. On the “Data & import” tab click “Add folder…” and choose the folder with the ZIP files.
-
-All instructions are also inside the app, under the “?” button.
-
-### Privacy
-**Your data never leaves your computer, even when you run the app from the link.** Files are read and processed in your browser, and results are stored only there. GitHub only serves the program files. Your original ZIP files are never changed.
-
-### Models
-| Model | Code in the file | Battery (spec) |
-|---|---|---|
-| XPENG P7+ RWD | `F57a` | 74.9 kWh |
-| XPENG G6 Performance AWD | `F30b` | 80.8 kWh |
-
-Other models: the profile is detected from the column names. Check the battery capacity on the “Vehicle profiles” tab.
-
-### Browsers
-Edge and Chrome: everything works, including remembering the data folder. Firefox and Safari: work through choosing files.
-
-### How it is calculated
-By a fixed algorithm, with no AI:
-- **Energy:** voltage × current, every second.
-- **Distance:** the integral of speed.
-- **Asleep:** no data for more than 5 minutes.
-- **Sentry:** awake while parked for 2.5 hours or more without sleeping.
-
-The full details are in the in-app help, and the [column guide](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html) explains every column in the export.
-These are calculations and estimates from the raw data, not official XPENG figures.
 
 ## Files
 | File | |
