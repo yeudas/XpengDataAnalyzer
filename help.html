@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help · עזרה</title>
 <!--
-  EV Data Analyzer — help page (how to start, tabs, where data lives, how it is calculated).
+  XPENG Data Analyzer — help page (how to start, tabs, where data lives, how it is calculated).
   Offline, no libraries. Language and theme follow the app (localStorage "evda.lang" / "evda.theme").
   Styles are shared with columns-guide.html.
 -->
@@ -73,7 +73,7 @@ ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;to
 const K = (s) => `<span class="kbd">${s}</span>`;
 const PAGES = {
   he: {
-    title: 'עזרה — מנתח נתוני רכב חשמלי', lang: 'English', back: '← חזרה לאפליקציה', guide: 'מדריך עמודות',
+    title: 'עזרה — מנתח נתוני XPENG', lang: 'English', back: '← חזרה לאפליקציה', guide: 'מדריך עמודות',
     toc: [['what', 'מה זה'], ['start', 'התחלה'], ['profile', 'פרופיל הרכב'], ['tabs', 'הלשוניות'], ['storage', 'איפה הנתונים'], ['browsers', 'דפדפנים'], ['update', 'עדכון גרסה'], ['how', 'איך מחושב']],
     body: `
 <p class="lead">כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. הוא נבדק על XPENG P7+ ועל G6. אין צורך בהתקנה או באינטרנט: הכול רץ אצלכם בדפדפן, והנתונים לא נשלחים לשום מקום.</p>
@@ -154,7 +154,7 @@ const PAGES = {
 <p class="small muted">אלה חישובים והערכות מתוך הנתונים הגולמיים, לא נתונים רשמיים של XPENG. ב-<a href="columns-guide.html">מדריך העמודות</a> מוסבר מה כל עמודה אומרת ואיך לחשב לבד באקסל.</p></div>`,
   },
   en: {
-    title: 'Help — EV Data Analyzer', lang: 'עברית', back: '← Back to the app', guide: 'Column guide',
+    title: 'Help — XPENG Data Analyzer', lang: 'עברית', back: '← Back to the app', guide: 'Column guide',
     toc: [['what', 'What it does'], ['start', 'Getting started'], ['profile', 'Vehicle profile'], ['tabs', 'Tabs'], ['storage', 'Where data lives'], ['browsers', 'Browsers'], ['update', 'Updating'], ['how', 'How it is calculated']],
     body: `
 <p class="lead">A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested on the XPENG P7+ and G6. No install and no internet needed: everything runs in your browser, and your data never leaves your computer.</p>
