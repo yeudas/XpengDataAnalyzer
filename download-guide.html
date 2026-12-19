@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download your data · הורדת הנתונים</title>
+<!--
+  EV Data Analyzer — how to download your vehicle data from XPENG (My Data Center).
+  Offline, no libraries. Language and theme follow the app (localStorage "evda.lang" / "evda.theme").
+  Styles are shared with columns-guide.html. Screenshots in img/ (VIN masked).
+-->
+<script>document.documentElement.dataset.theme = localStorage.getItem('evda.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+<style>
+:root,[data-theme=dark]{--bg:#060608;--panel:#121215;--panel2:#1b1b20;--line:rgba(255,255,255,.08);--text:#f4f4f6;--muted:#8f8f9b;--accent:#a78bfa;--warn:#f5a524;--bad:#f04438;--ok:#a3e635;--code:#0b0b0e;color-scheme:dark}
+[data-theme=light]{--bg:#efeef4;--panel:#ffffff;--panel2:#f4f3f8;--line:rgba(22,18,40,.09);--text:#16141d;--muted:#6c6878;--accent:#7c3aed;--warn:#d97706;--bad:#dc2626;--ok:#65a30d;--code:#f4f3f8;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0}
+header nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:5px 12px;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:20px 22px 60px}
+h2{font-size:20px;margin:34px 0 10px;padding-top:6px}
+h3{font-size:16px;margin:20px 0 8px}
+p{margin:8px 0}
+.lead{color:var(--muted);max-width:820px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin:12px 0}
+.panel.warn{border-color:var(--warn)}
+.panel.bad{border-color:var(--bad)}
+ul{margin:6px 0;padding-inline-start:22px} li{margin:3px 0}
+code,.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;direction:ltr;unicode-bidi:isolate}
+code{background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;direction:ltr;text-align:left;font-size:13px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--panel2);position:sticky;top:0;font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.col{white-space:nowrap;font-weight:600}
+td.col code{background:none;border:none;padding:0;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:9px;border:1px solid var(--line);margin-inline-start:4px;white-space:nowrap}
+.tag.empty{color:var(--muted)} .tag.nv{color:var(--warn);border-color:#7a5a1d} .tag.inv{color:var(--bad);border-color:#7a2d2d} .tag.pii{color:var(--bad);border-color:#7a2d2d}
+.muted{color:var(--muted)} .small{font-size:13px}
+.panel.bad td:not(:first-child){direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .panel.bad td:not(:first-child){text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.filter{margin:10px 0;display:flex;gap:10px;align-items:center}
+.filter input{font:inherit;color:inherit;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:6px 10px;width:280px}
+@media print{header{position:static}button,.filter{display:none}body{background:#fff;color:#000}.panel,th{background:#fff}}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:46px;margin:22px 0}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:600}
+ol.steps h3{margin:0 0 6px}
+.shot{display:block;max-width:min(100%,860px);height:auto;margin:12px 0 4px;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cap{font-size:13px;color:var(--muted)}
+.kbd{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:13px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.cta{display:inline-block;margin-top:6px;padding:9px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600}
+.cta:hover{text-decoration:none;filter:brightness(1.08)}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <nav id="toc"></nav>
+  <button id="langBtn"></button>
+</header>
+<main id="content"></main>
+
+<script>
+'use strict';
+/* ============================================================
+   CONTENT (HTML per language). Button names are XPENG's own (English on their site).
+   ============================================================ */
+const K = (s) => `<span class="kbd">${s}</span>`;
+const IMG = (file, alt) => `<img class="shot" src="img/${file}" alt="${alt}" loading="lazy">`;
+const PAGES = {
+  he: {
+    title: 'הורדת נתוני הרכב מ-XPENG', lang: 'English', back: '← לאפליקציה', help: 'עזרה',
+    toc: [['need', 'מה צריך'], ['steps', 'שלבים'], ['know', 'חשוב לדעת'], ['next', 'מה עכשיו']],
+    body: `
+<p class="lead">אפשר להוריד מ-XPENG את כל הנתונים שהרכב שולח, עד 30 ימים אחורה, בכמה לחיצות באתר שלהם. התהליך לוקח כמה דקות. את הקובץ שמקבלים פותחים באפליקציה.</p>
+
+<h2 id="need">מה צריך</h2>
+<div class="panel"><ul>
+  <li>חשבון XPENG: אותו חשבון שפתחתם באפליקציה של XPENG.</li>
+  <li>מחשב עם דפדפן. אפשר גם מהטלפון, אבל המסכים באתר בנויים לרוחב.</li>
+</ul></div>
+
+<h2 id="steps">שלבי ההורדה</h2>
+<div class="panel"><ol class="steps">
+  <li><h3>נכנסים לאתר ומתחברים</h3>
+    <p>נכנסים ל-<a href="https://www.xpeng.com/data-act/my-data" target="_blank" rel="noopener">xpeng.com/data-act/my-data</a> ומתחברים עם חשבון ה-XPENG שלכם.</p></li>
+  <li><h3>מסך הבית: My Data Center</h3>
+    <p>רואים את הרכב ואת הספרות האחרונות של ה-VIN. לוחצים על ${K('GO TO DOWNLOAD')}.</p>
+    ${IMG('xpeng-1-my-data-center.png', 'מסך My Data Center עם הכפתור GO TO DOWNLOAD')}</li>
+  <li><h3>בוחרים נתונים וטווח זמן</h3>
+    <p>לוחצים ${K('Select All')} כדי לסמן את כל שש קטגוריות הנתונים. בוחרים טווח: 7, 14 או 30 ימים אחרונים. לוחצים ${K('SUBMIT REQUEST')}.</p>
+    ${IMG('xpeng-2-select-data.png', 'בחירת כל הנתונים וטווח הזמן')}
+    <p class="cap">כדאי לסמן הכול: האפליקציה משתמשת בנתוני הנסיעה, הסוללה והטעינה, ומצב הרכב (דלתות וצמיגים).</p></li>
+  <li><h3>ממתינים לעיבוד</h3>
+    <p>האתר חוזר למסך הבית. הבקשה החדשה מופיעה תחת Recent Activity בסטטוס ${K('Processing')}.</p>
+    ${IMG('xpeng-3-processing.png', 'הבקשה בסטטוס Processing')}</li>
+  <li><h3>מורידים את הקובץ</h3>
+    <p>אחרי כמה דקות הסטטוס מתחלף לכפתור ${K('Download')}. אם הוא לא מופיע, מרעננים את הדף. לוחצים עליו ושומרים את קובץ ה-ZIP.</p>
+    ${IMG('xpeng-4-download.png', 'הבקשה מוכנה עם הכפתור Download')}</li>
+  <li><h3>שומרים בתיקייה אחת, בלי לחלץ</h3>
+    <p>שמרו את כל ההורדות באותה תיקייה, למשל <code>CarData</code>. <b>אל תחלצו את ה-ZIP</b>: האפליקציה קוראת אותו כמו שהוא.</p></li>
+</ol></div>
+
+<h2 id="know">חשוב לדעת</h2>
+<div class="panel warn"><ul>
+  <li><b>הקובץ זמין 7 ימים בלבד.</b> אחר כך הסטטוס הופך ל-Expired, וצריך לשלוח בקשה חדשה. כדאי להוריד מיד.</li>
+  <li><b>הנתונים מגיעים עד אתמול (T-1).</b> היום הנוכחי לא נכלל.</li>
+  <li><b>הטווח המרבי הוא 30 יום.</b> כדי לשמור היסטוריה רציפה, הורידו פעם בכמה שבועות לאותה תיקייה. האפליקציה מייבאת רק קבצים חדשים, ובטווחים שחופפים היא לא סופרת דקות פעמיים.</li>
+  <li><b>שאלות על הנתונים עצמם:</b> צוות התמיכה של XPENG, בכתובת <a href="mailto:eu.data.support@xpeng.com">eu.data.support@xpeng.com</a>.</li>
+</ul></div>
+
+<h2 id="next">מה עכשיו</h2>
+<div class="panel">
+  <p>פותחים את האפליקציה, ובלשונית ${K('נתונים וייבוא')} לוחצים ${K('הוספת תיקייה…')} ובוחרים את התיקייה עם קובצי ה-ZIP. בהורדה הבאה שמים את הקובץ החדש באותה תיקייה ולוחצים ${K('סריקה מחדש')}.</p>
+  <a class="cta" href="index.html">פתיחת האפליקציה ←</a>
+</div>`,
+  },
+  en: {
+    title: 'Download your vehicle data from XPENG', lang: 'עברית', back: '← To the app', help: 'Help',
+    toc: [['need', 'What you need'], ['steps', 'Steps'], ['know', 'Good to know'], ['next', 'Next']],
+    body: `
+<p class="lead">XPENG lets you download all the data your car sends, up to 30 days back, in a few clicks on their website. It takes a few minutes. You then open the file in the app.</p>
+
+<h2 id="need">What you need</h2>
+<div class="panel"><ul>
+  <li>Your XPENG account: the same account you use in the XPENG app.</li>
+  <li>A computer with a browser. A phone works too, but the site's screens are laid out for wide screens.</li>
+</ul></div>
+
+<h2 id="steps">Steps</h2>
+<div class="panel"><ol class="steps">
+  <li><h3>Open the site and sign in</h3>
+    <p>Go to <a href="https://www.xpeng.com/data-act/my-data" target="_blank" rel="noopener">xpeng.com/data-act/my-data</a> and sign in with your XPENG account.</p></li>
+  <li><h3>Home screen: My Data Center</h3>
+    <p>You see your car and the last digits of its VIN. Click ${K('GO TO DOWNLOAD')}.</p>
+    ${IMG('xpeng-1-my-data-center.png', 'My Data Center with the GO TO DOWNLOAD button')}</li>
+  <li><h3>Choose the data and the time range</h3>
+    <p>Click ${K('Select All')} to tick all six data categories. Choose the last 7, 14 or 30 days. Click ${K('SUBMIT REQUEST')}.</p>
+    ${IMG('xpeng-2-select-data.png', 'All data selected and the time range')}
+    <p class="cap">Select everything: the app uses the driving, battery and charging data and the vehicle state (doors and tires).</p></li>
+  <li><h3>Wait for processing</h3>
+    <p>The site returns to the home screen. Your new request appears under Recent Activity with the status ${K('Processing')}.</p>
+    ${IMG('xpeng-3-processing.png', 'The request with status Processing')}</li>
+  <li><h3>Download the file</h3>
+    <p>After a few minutes the status turns into a ${K('Download')} button; refresh the page if it does not. Click it and save the ZIP file.</p>
+    ${IMG('xpeng-4-download.png', 'The request is ready with a Download button')}</li>
+  <li><h3>Keep them in one folder, unextracted</h3>
+    <p>Save every download in the same folder, e.g. <code>CarData</code>. <b>Don't extract the ZIP</b>: the app reads it as it is.</p></li>
+</ol></div>
+
+<h2 id="know">Good to know</h2>
+<div class="panel warn"><ul>
+  <li><b>The file is available for 7 days only.</b> After that its status becomes Expired and you need a new request. Download it right away.</li>
+  <li><b>Data runs until yesterday (T-1).</b> Today is not included.</li>
+  <li><b>The longest range is 30 days.</b> To keep a continuous history, download every few weeks into the same folder. The app imports only new files and never counts overlapping minutes twice.</li>
+  <li><b>Questions about the data itself:</b> XPENG's data support team at <a href="mailto:eu.data.support@xpeng.com">eu.data.support@xpeng.com</a>.</li>
+</ul></div>
+
+<h2 id="next">Next</h2>
+<div class="panel">
+  <p>Open the app. On the ${K('Data &amp; import')} tab click ${K('Add folder…')} and choose the folder with the ZIP files. Next time, put the new file in the same folder and click ${K('Rescan')}.</p>
+  <a class="cta" href="index.html">Open the app →</a>
+</div>`,
+  },
+};
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+let LANG = localStorage.getItem('evda.lang') === 'en' ? 'en' : 'he';
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function render() {
+  const L = PAGES[LANG];
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
+  document.title = L.title;
+  document.getElementById('title').textContent = L.title;
+  document.getElementById('langBtn').textContent = L.lang;
+  document.getElementById('toc').innerHTML = `<a href="index.html">${esc(L.back)}</a>` + L.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('') + `<a href="help.html">${esc(L.help)}</a>`;
+  document.getElementById('content').innerHTML = L.body;
+}
+document.getElementById('langBtn').onclick = () => { LANG = LANG === 'he' ? 'en' : 'he'; localStorage.setItem('evda.lang', LANG); render(); };
+render();
+</script>
+</body>
+</html>

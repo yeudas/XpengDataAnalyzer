@@ -18,7 +18,7 @@ A tool that analyzes the personal-data (GDPR) export you can request from XPENG.
 - **Comparing periods:** for example before and after a software update.
 
 ### Getting started
-1. Ask XPENG for a copy of your personal data (GDPR request). You get a ZIP file. **Don't extract it.**
+1. Download your car's data from XPENG — **[step-by-step guide with screenshots](https://yeudas.github.io/XpengDataAnalyzer/download-guide.html)**. You get a ZIP file. **Don't extract it.**
 2. Open the app in one of two ways:
    - **[Run it in your browser](https://yeudas.github.io/XpengDataAnalyzer/)**, or
    - **[Download it](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**, extract, and double-click `index.html`. This way it also works without internet.
@@ -66,7 +66,7 @@ These are calculations and estimates from the raw data, not official XPENG figur
 - **השוואה בין תקופות:** למשל לפני ואחרי עדכון תוכנה.
 
 ### איך מתחילים
-1. בקשו מ-XPENG עותק של הנתונים האישיים שלכם (בקשת GDPR). תקבלו קובץ ZIP. **אל תחלצו אותו.**
+1. הורידו מ-XPENG את הנתונים של הרכב שלכם — **[מדריך הורדה עם צילומי מסך](https://yeudas.github.io/XpengDataAnalyzer/download-guide.html)**. תקבלו קובץ ZIP. **אל תחלצו אותו.**
 2. פתחו את האפליקציה באחת משתי הדרכים:
    - **[הרצה ישירה בדפדפן](https://yeudas.github.io/XpengDataAnalyzer/)**, או
    - **[הורדה](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**, חילוץ, ולחיצה כפולה על `index.html`. כך האפליקציה עובדת גם בלי אינטרנט.
@@ -107,6 +107,7 @@ Edge ו-Chrome: הכול עובד, כולל זכירת תיקיית הנתוני
 | `chart.umd.min.js` | Chart library, must stay next to `index.html` |
 | `help.html` | Help |
 | `columns-guide.html` | Column guide |
+| `download-guide.html`, `img/` | How to download your data from XPENG (screenshots, VIN masked) |
 | `README.txt` | Short pointer for people who downloaded the folder |
 | `THIRD_PARTY_LICENSES.txt` | Licenses of Chart.js and fflate |
 

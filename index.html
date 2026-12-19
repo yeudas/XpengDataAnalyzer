@@ -1097,7 +1097,7 @@ const I18N = {
     td_c_rpm: 'Peak motor speed', td_c_rpm_rear: 'rear motor', td_c_rpm_front: 'front: {f} rpm',
     td_c_volt: 'Lowest battery voltage', td_c_volt_sub: 'highest {v} V · peak current {i} A', td_c_temp: 'battery {s}→{e} °C (max {m})',
     td_volt_min: 'Voltage lowest', td_volt_avg: 'Voltage average', td_batt_temp: 'Battery temp max',
-    guide_link: 'Column guide', v_name: 'Name', v_kwh_note: 'change it in “Vehicle profiles”', help_link: 'Help', card_awake: 'Kept awake while parked', card_awake_sub: '{n} blocks without sleep · {w} W while awake', unit_h_day: 'h / day', card_nights: 'Nightly drain', card_nights_sub: '{n} quiet nights · {m} awake min per night', theme_light: 'Light theme', theme_dark: 'Dark theme',
+    guide_link: 'Column guide', download_link: 'How to download your data from XPENG', v_name: 'Name', v_kwh_note: 'change it in “Vehicle profiles”', help_link: 'Help', card_awake: 'Kept awake while parked', card_awake_sub: '{n} blocks without sleep · {w} W while awake', unit_h_day: 'h / day', card_nights: 'Nightly drain', card_nights_sub: '{n} quiet nights · {m} awake min per night', theme_light: 'Light theme', theme_dark: 'Dark theme',
     insight: 'Key finding', insight_text: '{p} of the energy went to the car standing still: about {k} kWh a day. It stays awake {h} h a day while parked, drawing {w} W.',
     vs_prev: 'change vs {r}', card_charged_sub: '{n} sessions · {e}% charging efficiency',
     tab_trips: 'Trips', tab_charging: 'Charging', tab_parking: 'Standby & sentry', tab_tires: 'Tires', tab_style: 'Driving style',
@@ -1218,7 +1218,7 @@ const I18N = {
     td_c_rpm: 'סיבובי מנוע מרביים', td_c_rpm_rear: 'מנוע אחורי', td_c_rpm_front: 'קדמי: {f} rpm',
     td_c_volt: 'מתח סוללה מינימלי', td_c_volt_sub: 'מרבי {v} V · זרם שיא {i} A', td_c_temp: 'סוללה {s}→{e} °C (מקס׳ {m})',
     td_volt_min: 'מתח מינימלי', td_volt_avg: 'מתח ממוצע', td_batt_temp: 'טמפ׳ סוללה מקס׳',
-    guide_link: 'מדריך עמודות', v_name: 'שם', v_kwh_note: 'משנים בלשונית „פרופילי רכב”', help_link: 'עזרה', card_awake: 'ער בחניה בלי לישון', card_awake_sub: '{n} בלוקים בלי שינה · {w} וואט כשער', unit_h_day: 'שע׳ ביום', card_nights: 'איבוד בלילה', card_nights_sub: '{n} לילות שקטים · {m} דק׳ ערות בלילה', theme_light: 'מצב בהיר', theme_dark: 'מצב כהה',
+    guide_link: 'מדריך עמודות', download_link: 'איך מורידים את הנתונים מ-XPENG', v_name: 'שם', v_kwh_note: 'משנים בלשונית „פרופילי רכב”', help_link: 'עזרה', card_awake: 'ער בחניה בלי לישון', card_awake_sub: '{n} בלוקים בלי שינה · {w} וואט כשער', unit_h_day: 'שע׳ ביום', card_nights: 'איבוד בלילה', card_nights_sub: '{n} לילות שקטים · {m} דק׳ ערות בלילה', theme_light: 'מצב בהיר', theme_dark: 'מצב כהה',
     insight: 'הממצא העיקרי', insight_text: '{p} מהאנרגיה הלכה על רכב שעומד: כ-{k} קוט״ש ביום. בחניה הוא ער {h} שעות ביום ומושך {w} וואט.',
     vs_prev: 'שינוי מול {r}', card_charged_sub: '{n} טעינות · יעילות טעינה {e}%',
     tab_trips: 'נסיעות', tab_charging: 'טעינות', tab_parking: 'המתנה וזקיף', tab_tires: 'צמיגים', tab_style: 'סגנון נהיגה',
@@ -2269,7 +2269,7 @@ async function refreshAnalysis() {
   const seq = ++_anSeq;
   if (!v || !UI.bounds) {
     UI.A = null;
-    $('#dashEmpty').style.display = ''; $('#dashEmpty').innerHTML = esc(t('no_vehicle')) + `<br><br><a href="help.html" target="_blank" style="color:var(--accent)">${esc(t('help_link'))} →</a>`; $('#dashBody').style.display = 'none';
+    $('#dashEmpty').style.display = ''; $('#dashEmpty').innerHTML = esc(t('no_vehicle')) + `<br><br><a href="download-guide.html" target="_blank" style="color:var(--accent)">${esc(t('download_link'))} →</a> · <a href="help.html" target="_blank" style="color:var(--accent)">${esc(t('help_link'))} →</a>`; $('#dashBody').style.display = 'none';
     renderTables(); return;
   }
   const P = vehicleProfile(v), tz = P.timeZone;
