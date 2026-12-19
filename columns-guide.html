@@ -418,6 +418,8 @@ const PROSE = {
 /* ============================================================
    RENDER
    ============================================================ */
+const qLang = new URLSearchParams(location.search).get('lang');   // ?lang=he / ?lang=en (direct links)
+if (qLang === 'he' || qLang === 'en') localStorage.setItem('evda.lang', qLang);
 let LANG = localStorage.getItem('evda.lang') === 'en' ? 'en' : 'he';
 const tx = (o) => (o == null ? '' : typeof o === 'string' ? o : o[LANG]);
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

@@ -1,6 +1,8 @@
 # XPENG Data Analyzer
 
-**▶ [Run it in your browser](https://yeudas.github.io/XpengDataAnalyzer/)** · **⬇ [Download (ZIP)](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**
+**▶ Run it in your browser: [English](https://yeudas.github.io/XpengDataAnalyzer/?lang=en) · [עברית](https://yeudas.github.io/XpengDataAnalyzer/?lang=he)** · **⬇ [Download (ZIP)](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**
+
+**📥 How to download your data from XPENG: [English guide](https://yeudas.github.io/XpengDataAnalyzer/download-guide.html?lang=en) · [מדריך בעברית](https://yeudas.github.io/XpengDataAnalyzer/download-guide.html?lang=he)**
 
 Analyze the personal-data (GDPR) export you can request from XPENG: trips, consumption, charging, energy lost while parked, sentry, tires, driving style and motor power. Hebrew and English, dark and light theme.
 
@@ -21,9 +23,9 @@ A tool that analyzes the personal-data (GDPR) export you can request from XPENG.
 - **Comparing periods:** for example before and after a software update.
 
 ### Getting started
-1. Download your car's data from XPENG — **[step-by-step guide with screenshots](https://yeudas.github.io/XpengDataAnalyzer/download-guide.html)**. You get a ZIP file. **Don't extract it.**
+1. Download your car's data from XPENG — **[step-by-step guide with screenshots](https://yeudas.github.io/XpengDataAnalyzer/download-guide.html?lang=en)**. You get a ZIP file. **Don't extract it.**
 2. Open the app in one of two ways:
-   - **[Run it in your browser](https://yeudas.github.io/XpengDataAnalyzer/)**, or
+   - **[Run it in your browser](https://yeudas.github.io/XpengDataAnalyzer/?lang=en)**, or
    - **[Download it](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**, extract, and double-click `index.html`. This way it also works without internet.
 3. On the “Data & import” tab click “Add folder…” and choose the folder with the ZIP files.
 
@@ -50,7 +52,7 @@ By a fixed algorithm, with no AI:
 - **Asleep:** no data for more than 5 minutes.
 - **Sentry:** awake while parked for 2.5 hours or more without sleeping.
 
-The full details are in the in-app help, and the [column guide](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html) explains every column in the export.
+The full details are in the in-app help, and the [column guide](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html?lang=en) explains every column in the export.
 These are calculations and estimates from the raw data, not official XPENG figures.
 
 ### Disclaimer
@@ -79,9 +81,9 @@ These are calculations and estimates from the raw data, not official XPENG figur
 - **השוואה בין תקופות:** למשל לפני ואחרי עדכון תוכנה.
 
 ### איך מתחילים
-1. הורידו מ-XPENG את הנתונים של הרכב שלכם — **[מדריך הורדה עם צילומי מסך](https://yeudas.github.io/XpengDataAnalyzer/download-guide.html)**. תקבלו קובץ ZIP. **אל תחלצו אותו.**
+1. הורידו מ-XPENG את הנתונים של הרכב שלכם — **[מדריך הורדה עם צילומי מסך](https://yeudas.github.io/XpengDataAnalyzer/download-guide.html?lang=he)**. תקבלו קובץ ZIP. **אל תחלצו אותו.**
 2. פתחו את האפליקציה באחת משתי הדרכים:
-   - **[הרצה ישירה בדפדפן](https://yeudas.github.io/XpengDataAnalyzer/)**, או
+   - **[הרצה ישירה בדפדפן](https://yeudas.github.io/XpengDataAnalyzer/?lang=he)**, או
    - **[הורדה](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**, חילוץ, ולחיצה כפולה על `index.html`. כך האפליקציה עובדת גם בלי אינטרנט.
 3. בלשונית „נתונים וייבוא” לחצו „הוספת תיקייה…” ובחרו את התיקייה עם קובצי ה-ZIP.
 
@@ -108,7 +110,7 @@ Edge ו-Chrome: הכול עובד, כולל זכירת תיקיית הנתוני
 - **שינה:** לא מתקבלים נתונים יותר מ-5 דקות.
 - **זקיף:** הרכב ער בחניה 2.5 שעות ומעלה בלי לישון.
 
-הפירוט המלא נמצא בעזרה, ומה כל עמודה בקובץ אומרת מוסבר ב[מדריך העמודות](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html).
+הפירוט המלא נמצא בעזרה, ומה כל עמודה בקובץ אומרת מוסבר ב[מדריך העמודות](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html?lang=he).
 אלה חישובים והערכות מתוך הנתונים הגולמיים, לא נתונים רשמיים של XPENG.
 
 ### הסתייגות

@@ -1263,6 +1263,8 @@ const I18N = {
     p_gear_r: 'ערך ההילוך שמשמעותו רוורס', p_acc_unit: 'יחידת תאוצה',
   },
 };
+const qLang = new URLSearchParams(location.search).get('lang');   // ?lang=he / ?lang=en (direct links)
+if (qLang === 'he' || qLang === 'en') localStorage.setItem('evda.lang', qLang);
 let LANG = localStorage.getItem('evda.lang') === 'he' ? 'he' : 'en';
 function t(key, params) {
   let s = (I18N[LANG] && I18N[LANG][key]) ?? I18N.en[key] ?? key;

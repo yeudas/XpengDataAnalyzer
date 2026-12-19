@@ -239,6 +239,8 @@ const PAGES = {
 /* ============================================================
    RENDER
    ============================================================ */
+const qLang = new URLSearchParams(location.search).get('lang');   // ?lang=he / ?lang=en (direct links)
+if (qLang === 'he' || qLang === 'en') localStorage.setItem('evda.lang', qLang);
 let LANG = localStorage.getItem('evda.lang') === 'en' ? 'en' : 'he';
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function render() {
