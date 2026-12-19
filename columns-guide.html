@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column guide · מדריך עמודות</title>
+<!--
+  Guide to the columns of the Xpeng P7+ GDPR data export (CSV files inside the ZIP).
+  Facts were checked against a real one-month P7+ export. Items marked "not verified"
+  are reasonable readings of the signal name that the data could not confirm.
+  Offline, no libraries. Language follows the app's setting (localStorage "evda.lang").
+-->
+<script>document.documentElement.dataset.theme = localStorage.getItem('evda.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+<style>
+:root,[data-theme=dark]{--bg:#060608;--panel:#121215;--panel2:#1b1b20;--line:rgba(255,255,255,.08);--text:#f4f4f6;--muted:#8f8f9b;--accent:#a78bfa;--warn:#f5a524;--bad:#f04438;--ok:#a3e635;--code:#0b0b0e;color-scheme:dark}
+[data-theme=light]{--bg:#efeef4;--panel:#ffffff;--panel2:#f4f3f8;--line:rgba(22,18,40,.09);--text:#16141d;--muted:#6c6878;--accent:#7c3aed;--warn:#d97706;--bad:#dc2626;--ok:#65a30d;--code:#f4f3f8;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0}
+header nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:5px 12px;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:20px 22px 60px}
+h2{font-size:20px;margin:34px 0 10px;padding-top:6px}
+h3{font-size:16px;margin:20px 0 8px}
+p{margin:8px 0}
+.lead{color:var(--muted);max-width:820px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin:12px 0}
+.panel.warn{border-color:var(--warn)}
+.panel.bad{border-color:var(--bad)}
+ul{margin:6px 0;padding-inline-start:22px} li{margin:3px 0}
+code,.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;direction:ltr;unicode-bidi:isolate}
+code{background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;direction:ltr;text-align:left;font-size:13px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--panel2);position:sticky;top:0;font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.col{white-space:nowrap;font-weight:600}
+td.col code{background:none;border:none;padding:0;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:9px;border:1px solid var(--line);margin-inline-start:4px;white-space:nowrap}
+.tag.empty{color:var(--muted)} .tag.nv{color:var(--warn);border-color:#7a5a1d} .tag.inv{color:var(--bad);border-color:#7a2d2d} .tag.pii{color:var(--bad);border-color:#7a2d2d}
+.muted{color:var(--muted)} .small{font-size:13px}
+.panel.bad td:not(:first-child){direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .panel.bad td:not(:first-child){text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.filter{margin:10px 0;display:flex;gap:10px;align-items:center}
+.filter input{font:inherit;color:inherit;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:6px 10px;width:280px}
+@media print{header{position:static}button,.filter{display:none}body{background:#fff;color:#000}.panel,th{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <nav id="toc"></nav>
+  <button id="langBtn"></button>
+</header>
+<main id="content"></main>
+
+<script>
+'use strict';
+/* ============================================================
+   CONTENT  (one source for both languages)
+   Each column: c = column name, u = unit, he/en = meaning, v = values seen / encoding,
+   bad = invalid values, app = how the analyzer uses it, tags: empty | nv (not verified) | pii
+   ============================================================ */
+const TABLES = [
+  {
+    id: 'common', file: { he: 'בכל שלושת הקבצים', en: 'In all three tables' },
+    cols: [
+      { c: 'vin', u: '—', tags: ['pii'],
+        he: 'מספר השלדה (VIN) של הרכב. מזהה ייחודי.', en: 'The car\'s VIN (chassis number). A unique identifier.',
+        v: { he: 'אותו ערך בכל השורות.', en: 'Same value on every row.' },
+        app: { he: 'מזהה הרכב באפליקציה.', en: 'Vehicle id in the app.' } },
+      { c: 'vmodel', u: '—',
+        he: 'קוד הדגם הפנימי של XPENG.', en: 'XPENG\'s internal model code.',
+        v: { he: '<code>F57a</code> (‏P7+).', en: '<code>F57a</code> (P7+).' },
+        app: { he: 'מוצג ליד שם הרכב.', en: 'Shown next to the vehicle name.' } },
+      { c: 'timer', u: { he: 'שניות', en: 'seconds' },
+        he: 'חותמת הזמן של השורה: שניות מאז 1.1.1970 בשעון UTC (Unix time). שורה אחת בכל שנייה.', en: 'Row timestamp: seconds since 1 Jan 1970, UTC (Unix time). One row per second.',
+        v: { he: 'למשל <code>1800000000</code> = ‏15.1.2027 ‏10:00:00 שעון ישראל. איך להמיר באקסל — ראו „מתכונים”.', en: 'e.g. <code>1800000000</code> = 15 Jan 2027 10:00:00 Israel time. Excel conversion: see “Recipes”.' },
+        app: { he: 'ציר הזמן של כל הניתוחים.', en: 'Time axis of every analysis.' } },
+      { c: 'ds', u: 'YYYYMMDD',
+        he: 'תאריך המחיצה במערכת של XPENG. הוא <b>לפי שעון סין (UTC+8)</b>, לא לפי שעון ישראל.', en: 'Partition date of XPENG\'s data platform. It is <b>China time (UTC+8)</b>, not Israel time.',
+        v: { he: 'בכ-25% מהשורות (בכל יום בין 18:00 לחצות שעון ישראל) התאריך כאן כבר של היום הבא. לחישובים השתמשו ב-<code>timer</code>.', en: 'In about 25% of rows (every day 18:00–midnight Israel time) this already shows the next day. Use <code>timer</code> for calculations.' },
+        app: { he: 'לא בשימוש.', en: 'Not used.' } },
+    ],
+  },
+  {
+    id: 'operation', file: { he: 'נהיגה ותפעול', en: 'Driving and operation' }, name: 'dwd_opp_gdpr_veh_driving_operation_di',
+    cols: [
+      { c: 'esp_vehspd', u: { he: 'קמ״ש', en: 'km/h' },
+        he: 'מהירות הרכב, ממערכת היציבות (ESP).', en: 'Vehicle speed, from the stability system (ESP).',
+        v: { he: 'מספרים שלמים, 0 ומעלה.', en: 'Whole numbers, 0 and up.' }, bad: '255',
+        app: { he: 'זיהוי נסיעה (מהירות מעל 0), ק״מ לפי אינטגרל המהירות, טווחי מהירות.', en: 'Driving detection (speed > 0), km from the speed integral, speed bands.' } },
+      { c: 'esp_vehlongaccel', u: 'g',
+        he: 'תאוצה אורכית. <b>חיובי = האצה, שלילי = בלימה.</b> נבדק מול שינוי המהירות.', en: 'Longitudinal acceleration. <b>Positive = speeding up, negative = braking.</b> Checked against the change in speed.',
+        v: { he: 'בנהיגה רגילה בדרך כלל בין 0.6- ל-0.6, בצעדים של 0.0028g. מלא רק בכ-11% מהשורות, בעיקר בזמן נסיעה.', en: 'In normal driving usually within ±0.6, in steps of 0.0028 g. Filled in only ~11% of rows, mostly while driving.' },
+        app: { he: 'ספירת בלימות והאצות חדות (מעל 0.25, ‏0.3 ו-0.4g).', en: 'Counts hard braking / acceleration (> 0.25, 0.3, 0.4 g).' } },
+      { c: 'esp_vehlateralaccel', u: 'g', tags: ['nv'],
+        he: 'תאוצה רוחבית (בפניות). הסימן מציין את כיוון הפנייה. איזה כיוון הוא חיובי לא נבדק.', en: 'Lateral acceleration (cornering). The sign is the direction of the turn; which side is positive was not verified.',
+        v: { he: 'בנהיגה רגילה בדרך כלל בין 0.6- ל-0.6. מלא רק בכ-11% מהשורות.', en: 'In normal driving usually within ±0.6. Filled in only ~11% of rows.' },
+        app: { he: 'אחוז הזמן בפניות מעל 0.3g.', en: 'Share of time cornering above 0.3 g.' } },
+      { c: 'cdcu_totalodometer', u: { he: 'ק״מ', en: 'km' },
+        he: 'מד המרחק הכולל של הרכב.', en: 'Total odometer.',
+        v: { he: 'מספרים שלמים בלבד (רזולוציה של 1 ק״מ).', en: 'Whole km only (1 km resolution).' },
+        app: { he: 'בדיקת אמינות של המרחק; זיהוי פערים שבהם הרכב זז בלי נתונים.', en: 'Distance cross-check; detects gaps where the car moved without data.' } },
+      { c: 'eps_steeringangle', u: { he: 'מעלות', en: 'degrees' }, tags: ['nv'],
+        he: 'זווית ההגה, מההגה החשמלי (EPS). כנראה זווית גלגל ההגה ולא זווית הגלגלים. הסימן לא נבדק.', en: 'Steering angle, from the electric power steering (EPS). Probably the steering-wheel angle, not the road-wheel angle. Sign not verified.',
+        v: { he: 'בערך מ-516- עד 516+ (כסיבוב וחצי לכל צד). מלא רק בכ-9% מהשורות.', en: 'About −516 to +516 (about 1.5 turns each way). Filled in only ~9% of rows.' }, bad: '5773.5',
+        app: { he: 'נשמר, לא מנותח.', en: 'Stored, not analysed.' } },
+      { c: 'eps_steeringanglespd', u: { he: 'מעלות/שנייה', en: 'deg/s' }, tags: ['nv'],
+        he: 'מהירות סיבוב ההגה.', en: 'Steering-wheel rotation speed.',
+        v: { he: 'מ-567- עד 753. מלא רק בכ-9% מהשורות.', en: '−567 to 753. Filled in only ~9% of rows.' },
+        app: { he: 'נשמר, לא מנותח.', en: 'Stored, not analysed.' } },
+      { c: 'ldcu_accpedalsig', u: '%',
+        he: 'מצב דוושת הגז: 0 = משוחררת, 100 = עד הסוף.', en: 'Accelerator pedal position: 0 = released, 100 = floored.',
+        v: { he: 'מספרים שלמים, 0 עד 100.', en: 'Whole numbers, 0 to 100.' },
+        app: { he: 'התפלגות הדוושה בזמן נסיעה (חציון, 90%, ‏99%).', en: 'Pedal distribution while moving (median, 90 %, 99 %).' } },
+      { c: 'ldcu_brkpedalst', u: '0/1',
+        he: 'האם דוושת הבלם לחוצה. זה מצב לחוץ או לא, בלי עוצמה.', en: 'Brake pedal pressed or not (on/off, no force).',
+        v: { he: '<code>0</code> = לא לחוצה, <code>1</code> = לחוצה.', en: '<code>0</code> = released, <code>1</code> = pressed.' },
+        app: { he: 'נשמר, לא מנותח (עוצמת הבלימה נמדדת מהתאוצה).', en: 'Stored, not analysed (braking strength comes from acceleration).' } },
+      { c: 'ldcu_currentgearlev', u: { he: 'קוד', en: 'code' },
+        he: 'ההילוך הנוכחי.', en: 'Current gear.',
+        v: { he: '<code>1</code> = ‏D, <code>2</code> = ‏N, <code>3</code> = ‏R, <code>4</code> = ‏P.', en: '<code>1</code> = D, <code>2</code> = N, <code>3</code> = R, <code>4</code> = P.' },
+        app: { he: 'ספירת כניסות לרוורס.', en: 'Counts reverse-gear entries.' } },
+    ],
+  },
+  {
+    id: 'energy', file: { he: 'הנעה, סוללה וטעינה', en: 'Powertrain, battery and charging' }, name: 'dwd_opp_gdpr_veh_driving_power_energy_di',
+    cols: [
+      { c: 'ipuf_actrotspd', u: 'rpm', he: 'סיבובי המנוע הקדמי.', en: 'Front motor speed.',
+        v: { he: 'ריק ברכב עם הנעה אחורית (P7+ RWD). מלא ברכב עם הנעה כפולה (G6 Performance), ושם המנוע הקדמי עובד רק בדרישה גבוהה.', en: 'Empty on rear-drive cars (P7+ RWD). Filled on AWD cars (G6 Performance), where the front motor only works under high demand.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' }, bad: '49535' },
+      { c: 'ipur_actrotspd', u: 'rpm',
+        he: 'סיבובי המנוע האחורי. ערך שלילי = נסיעה לאחור.', en: 'Rear motor speed. Negative = driving in reverse.',
+        v: { he: 'שלילי בנסיעה לאחור; עד כ-10,000.', en: 'Negative when reversing; up to about 10,000.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' }, bad: '49535' },
+      { c: 'ipuf_acttorq', u: 'Nm', he: 'מומנט המנוע הקדמי.', en: 'Front motor torque.',
+        v: { he: 'ריק ברכב עם הנעה אחורית (P7+ RWD). מלא ברכב עם הנעה כפולה (G6 Performance), ושם המנוע הקדמי עובד רק בדרישה גבוהה.', en: 'Empty on rear-drive cars (P7+ RWD). Filled on AWD cars (G6 Performance), where the front motor only works under high demand.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' } },
+      { c: 'ipur_acttorq', u: 'Nm',
+        he: 'מומנט המנוע האחורי. חיובי = הנעה, שלילי = בלימה רגנרטיבית.', en: 'Rear motor torque. Positive = driving, negative = regenerative braking.',
+        v: { he: 'מ-269- עד 450, בצעדים של 0.25.', en: '−269 to 450, in steps of 0.25.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' } },
+      { c: 'ipuf_rotoracttemp', u: '°C', he: 'טמפרטורת הרוטור של המנוע הקדמי.', en: 'Front motor rotor temperature.',
+        v: { he: 'ריק ברכב עם הנעה אחורית. ב-G6 Performance מדווח (מעלות שלמות).', en: 'Empty on rear-drive cars. Reported on the G6 Performance (whole degrees).' }, app: { he: '—', en: '—' } },
+      { c: 'ipur_rotoracttemp', u: '°C', tags: ['empty'],
+        he: 'טמפרטורת הרוטור של המנוע האחורי.', en: 'Rear motor rotor temperature.',
+        v: { he: 'תמיד 0. הערוץ לא מדווח.', en: 'Always 0: the signal is not reported.' }, app: { he: '—', en: '—' } },
+      { c: 'bms_battvolt', u: 'V',
+        he: 'מתח הסוללה הראשית, ממערכת ניהול הסוללה (BMS). זו פלטפורמת 800 וולט.', en: 'Main battery voltage, from the battery management system (BMS). An 800 V platform.',
+        v: { he: 'בדרך כלל 640 עד 658, ונמוך יותר תחת עומס.', en: 'Usually 640–658, lower under load.' }, bad: '0, 1023',
+        app: { he: 'הספק = מתח × זרם, ומזה כל חישובי האנרגיה.', en: 'Power = voltage × current, the basis of all energy figures.' } },
+      { c: 'bms_battcurr', u: 'A',
+        he: 'זרם הסוללה הראשית. <b>חיובי = פריקה</b> (נסיעה, מערכות הרכב). <b>שלילי = טעינה או רגנרציה.</b>', en: 'Main battery current. <b>Positive = discharging</b> (driving, car systems). <b>Negative = charging or regeneration.</b>',
+        v: { he: 'מ-210- עד כ-+400. בחניה כשהרכב ער: ‏0.2 עד 0.5. יש בערכים „רעש” של נקודה צפה (למשל <code>0.3000000000001819</code>), כדאי לעגל.', en: '−210 to about +400. Parked and awake: 0.2–0.5. Values carry floating-point noise (e.g. <code>0.3000000000001819</code>); round them.' }, bad: '1676.7',
+        app: { he: 'אנרגיה: אינטגרל של מתח × זרם. הסימן מזוהה אוטומטית.', en: 'Energy = integral of voltage × current; the sign is auto-detected.' } },
+      { c: 'ldcu_chrgpwr', u: 'kW',
+        he: 'הספק הטעינה בצד המטען. 0 כשהרכב לא בטעינה.', en: 'Charging power on the charger side. 0 when not charging.',
+        v: { he: 'למשל 4 עד 11 kW בטעינת AC, ויותר ב-DC.', en: 'e.g. 4–11 kW on AC, more on DC.' }, bad: '1638.3',
+        app: { he: 'זיהוי טעינה; אנרגיה מהמטען; יעילות טעינה.', en: 'Charging detection; energy from the charger; charging efficiency.' } },
+      { c: 'ldcu_bms_soc_disp', u: '%',
+        he: 'מצב הטעינה (SOC) כפי שהוא מוצג לנהג.', en: 'State of charge as displayed to the driver.',
+        v: { he: 'מספרים שלמים בלבד. 1% ≈ ‏0.75 קוט״ש (P7+).', en: 'Whole percent only. 1 % ≈ 0.75 kWh (P7+).' }, bad: '255',
+        app: { he: 'גרף SOC; איבוד בזמן שינה (ירידת SOC × קיבולת); בדיקה צולבת מול האינטגרל.', en: 'SOC chart; loss while asleep (SOC drop × capacity); cross-check against the integral.' } },
+      { c: 'bms_batttempmax_gb', u: '°C',
+        he: 'טמפרטורת התא החם ביותר בסוללה. הסיומת <code>_gb</code> מסמנת ערוץ לפי התקן הסיני GB/T.', en: 'Temperature of the hottest battery cell. The <code>_gb</code> suffix marks a signal reported per the Chinese GB/T standard.',
+        v: { he: 'מספרים שלמים.', en: 'Whole degrees.' }, bad: '−40, 215',
+        app: { he: 'הטמפרטורה המרבית בזמן טעינה.', en: 'Max temperature during charging.' } },
+      { c: 'bms_batttempmin_gb', u: '°C',
+        he: 'טמפרטורת התא הקר ביותר בסוללה.', en: 'Temperature of the coldest battery cell.',
+        v: { he: 'מספרים שלמים. בבוקר אחרי לילה בחניה היא קרובה לטמפרטורה בחוץ.', en: 'Whole degrees. In the morning after a parked night it is close to the outside temperature.' }, bad: '−40, 215',
+        app: { he: 'מדד לטמפרטורה בחוץ, בגרף הצמיגים.', en: 'Outside-temperature proxy in the tire chart.' } },
+      { c: 'bms_celltempmaxnum_gb', u: '#',
+        he: 'מספר החיישן שמדד את הטמפרטורה הגבוהה ביותר. <b>זה מספר סידורי ולא טמפרטורה.</b>', en: 'Index of the sensor reading the highest temperature. <b>A position number, not a temperature.</b>',
+        v: { he: '0 עד 25. הנפוצים: 16 ו-1.', en: '0–25; mostly 16 and 1.' }, app: { he: 'לא בשימוש.', en: 'Not used.' } },
+      { c: 'bms_celltempminnum_gb', u: '#',
+        he: 'מספר החיישן שמדד את הטמפרטורה הנמוכה ביותר.', en: 'Index of the sensor reading the lowest temperature.',
+        v: { he: '0 עד 63.', en: '0–63.' }, app: { he: 'לא בשימוש.', en: 'Not used.' } },
+      { c: 'ldcu_dstbatdisp_dynamic', u: { he: 'ק״מ', en: 'km' },
+        he: 'הטווח שנותר, כפי שהוא מוצג לנהג. הוא מחושב לפי הצריכה האחרונה.', en: 'Remaining range as displayed. Dynamic, based on recent consumption.',
+        v: { he: 'מספרים שלמים.', en: 'Whole km.' }, bad: '1638.3',
+        app: { he: 'נשמר, לא מנותח.', en: 'Stored, not analysed.' } },
+    ],
+  },
+  {
+    id: 'status', file: { he: 'מצב הרכב', en: 'Vehicle state' }, name: 'dwd_opp_gdpr_veh_driving_status_di',
+    cols: [
+      { c: 'ldcu_driverdoorajarst', u: '0/1', he: 'דלת הנהג פתוחה.', en: 'Driver door open (ajar).',
+        v: { he: '<code>0</code> = סגורה, <code>1</code> = פתוחה.', en: '<code>0</code> = closed, <code>1</code> = open.' }, app: { he: 'ספירת פתיחות (מעבר מ-0 ל-1).', en: 'Counts opens (0 → 1).' } },
+      { c: 'rdcu_psngrdoorajarst', u: '0/1', he: 'דלת הנוסע הקדמי פתוחה.', en: 'Front passenger door open.',
+        v: { he: 'כמו דלת הנהג.', en: 'As driver door.' }, app: { he: 'ספירת פתיחות.', en: 'Counts opens.' } },
+      { c: 'ldcu_rldoorajarst', u: '0/1', he: 'הדלת האחורית השמאלית פתוחה.', en: 'Rear-left door open.',
+        v: { he: 'כמו דלת הנהג.', en: 'As driver door.' }, app: { he: 'ספירת פתיחות.', en: 'Counts opens.' } },
+      { c: 'rdcu_rrdoorajarst', u: '0/1', he: 'הדלת האחורית הימנית פתוחה.', en: 'Rear-right door open.',
+        v: { he: 'כמו דלת הנהג.', en: 'As driver door.' }, app: { he: 'ספירת פתיחות.', en: 'Counts opens.' } },
+      { c: 'ldcu_flwinposstfb', u: '—', tags: ['empty'], he: 'מצב החלון הקדמי השמאלי.', en: 'Front-left window position.',
+        v: { he: 'ריק תמיד.', en: 'Always empty.' }, app: { he: '—', en: '—' } },
+      { c: 'ldcu_rlwinposstfb', u: '—', tags: ['empty'], he: 'מצב החלון האחורי השמאלי.', en: 'Rear-left window position.',
+        v: { he: 'ריק תמיד.', en: 'Always empty.' }, app: { he: '—', en: '—' } },
+      { c: 'frwinposstfb', u: '—', tags: ['empty'], he: 'מצב החלון הקדמי הימני.', en: 'Front-right window position.',
+        v: { he: 'ריק תמיד.', en: 'Always empty.' }, app: { he: '—', en: '—' } },
+      { c: 'rrwinposstfb', u: '—', tags: ['empty'], he: 'מצב החלון האחורי הימני.', en: 'Rear-right window position.',
+        v: { he: 'ריק תמיד.', en: 'Always empty.' }, app: { he: '—', en: '—' } },
+      { c: 'rdm_tropenersts', u: '—', tags: ['empty'], he: 'מצב פתיחת תא המטען.', en: 'Trunk opener state.',
+        v: { he: 'ריק תמיד.', en: 'Always empty.' }, app: { he: '—', en: '—' } },
+      { c: 'ldcu_tpmsprfl', u: 'kPa', he: 'לחץ האוויר בצמיג הקדמי השמאלי (TPMS).', en: 'Front-left tire pressure (TPMS).',
+        v: { he: 'בצעדים של 2.75 kPa. ‏100 kPa = ‏1 בר ≈ ‏14.5 PSI.', en: 'Steps of 2.75 kPa. 100 kPa = 1 bar ≈ 14.5 psi.' }, bad: '0, 701.25',
+        app: { he: 'לחץ קר יומי, לחץ חם מרבי, בדיקת דליפה.', en: 'Daily cold pressure, max hot pressure, leak check.' } },
+      { c: 'ldcu_tpmsprfr', u: 'kPa', he: 'לחץ האוויר בצמיג הקדמי הימני.', en: 'Front-right tire pressure.',
+        v: { he: 'כמו הקדמי השמאלי.', en: 'As front-left.' }, bad: '0, 701.25', app: { he: 'כמו הקדמי השמאלי.', en: 'As front-left.' } },
+      { c: 'ldcu_tpmsprrl', u: 'kPa', he: 'לחץ האוויר בצמיג האחורי השמאלי.', en: 'Rear-left tire pressure.',
+        v: { he: 'כמו הקדמי השמאלי.', en: 'As front-left.' }, bad: '0, 701.25', app: { he: 'כמו הקדמי השמאלי.', en: 'As front-left.' } },
+      { c: 'ldcu_tpmsprrr', u: 'kPa', he: 'לחץ האוויר בצמיג האחורי הימני.', en: 'Rear-right tire pressure.',
+        v: { he: 'כמו הקדמי השמאלי.', en: 'As front-left.' }, bad: '0, 701.25', app: { he: 'כמו הקדמי השמאלי.', en: 'As front-left.' } },
+    ],
+  },
+];
+
+const PREFIXES = [
+  ['esp', { he: 'מערכת היציבות (Electronic Stability Program): מהירות ותאוצות.', en: 'Electronic Stability Program: speed and accelerations.' }],
+  ['eps', { he: 'ההגה החשמלי (Electric Power Steering).', en: 'Electric Power Steering.' }],
+  ['bms', { he: 'מערכת ניהול הסוללה (Battery Management System).', en: 'Battery Management System.' }],
+  ['ipuf / ipur', { he: 'יחידת ההנעה, המנוע והממיר (Integrated Power Unit). ‏f = קדמי, ‏r = אחורי.', en: 'Integrated Power Unit (motor + inverter); f = front, r = rear.' }],
+  ['ldcu / rdcu', { he: 'כנראה בקר האזור השמאלי והימני ברכב (Left/Right Domain Control Unit). הם מדווחים על דלתות, צמיגים, דוושות ועוד.', en: 'Probably the left / right zone (domain) controllers, reporting doors, tires, pedals and more.' }],
+  ['cdcu', { he: 'כנראה הבקר המרכזי (Central Domain Control Unit), שמדווח על מד המרחק.', en: 'Probably the central domain controller (reports the odometer).' }],
+  ['rdm', { he: 'כנראה מודול הדלת האחורית או תא המטען.', en: 'Probably the rear door / trunk module.' }],
+  ['_gb', { he: 'ערוץ לפי התקן הסיני GB/T לדיווח נתוני רכב חשמלי.', en: 'Signal per the Chinese GB/T EV data-reporting standard.' }],
+  ['…st / …sts / …stfb', { he: 'מצב (status) או משוב על מצב (status feedback).', en: 'Status / status feedback.' }],
+];
+
+/* ============================================================
+   UI STRINGS
+   ============================================================ */
+const S = {
+  he: {
+    title: 'מדריך לעמודות בייצוא הנתונים של XPENG P7+', lang: 'English', back: '← חזרה לאפליקציה',
+    toc: [['about', 'מבנה הקבצים'], ['excel', 'פתיחה באקסל'], ['invalid', 'ערכים לא תקינים'], ['common', 'עמודות משותפות'], ['operation', 'נהיגה'], ['energy', 'סוללה וטעינה'], ['status', 'מצב הרכב'], ['prefixes', 'קידומות'], ['recipes', 'מתכונים']],
+    lead: 'המדריך מיועד למי שרוצה לפתוח לבד את קובצי ה-CSV שבתוך ה-ZIP של בקשת הנתונים (GDPR) מ-XPENG ולהבין מה כתוב בהם. העובדות כאן נבדקו מול ייצוא אמיתי של חודש מ-P7+. מה שלא ניתן היה לאמת מסומן כך:',
+    th: ['עמודה', 'משמעות', 'יחידה', 'ערכים ומה לשים לב', 'איך האפליקציה משתמשת בה'],
+    tag: { empty: 'ריק', nv: 'לא אומת', pii: 'מידע אישי', inv: 'לא תקין' },
+    filter: 'סינון עמודות…', file: 'קובץ', help: 'עזרה',
+  },
+  en: {
+    title: 'XPENG P7+ data export — column guide', lang: 'עברית', back: '← Back to the app',
+    toc: [['about', 'Files'], ['excel', 'Excel'], ['invalid', 'Invalid values'], ['common', 'Common columns'], ['operation', 'Driving'], ['energy', 'Battery & charging'], ['status', 'Vehicle state'], ['prefixes', 'Prefixes'], ['recipes', 'Recipes']],
+    lead: 'For anyone who wants to open the CSV files inside the XPENG GDPR data-request ZIP and understand them. Facts were checked against a real one-month P7+ export. Readings that the data could not confirm are marked',
+    th: ['Column', 'Meaning', 'Unit', 'Values & things to watch', 'How the app uses it'],
+    tag: { empty: 'empty', nv: 'not verified', pii: 'personal data', inv: 'invalid' },
+    filter: 'Filter columns…', file: 'File', help: 'Help',
+  },
+};
+
+/* Long prose sections per language (HTML). */
+const PROSE = {
+  he: {
+    about: `
+      <h2 id="about">מבנה הקבצים</h2>
+      <div class="panel">
+        <p>בתוך ה-ZIP יש <b>3 טבלאות</b>, וכל טבלה מפוצלת לכמה קבצים עוקבים בזמן: <code>…_di.csv</code>, <code>…_di_part1.csv</code>, <code>…_di_part2.csv</code>. אלה <b>לא כפילויות</b>. כל קובץ נחתך בדיוק ב-1,000,000 שורות, כנראה כדי שייכנס לאקסל (המגבלה באקסל היא 1,048,576 שורות).</p>
+        <p>שם הקובץ מתחיל במזהה הבקשה (למשל <code>DA2026…_</code>) ואחריו שם הטבלה:</p>
+        <ul>
+          <li><code>dwd_opp_gdpr_veh_driving_operation_di</code>: נהיגה ותפעול. מהירות, תאוצות, הגה, דוושות, הילוך ומד מרחק.</li>
+          <li><code>dwd_opp_gdpr_veh_driving_power_energy_di</code>: הנעה וסוללה. מנוע, מתח, זרם, SOC, טעינה, טמפרטורות וטווח.</li>
+          <li><code>dwd_opp_gdpr_veh_driving_status_di</code>: מצב הרכב. דלתות, חלונות, תא מטען ולחץ בצמיגים.</li>
+        </ul>
+        <p><b>שורה אחת בכל שנייה (1 Hz)</b> בכל טבלה, וכל השורות באותה שנייה בשלוש הטבלאות שייכות לאותו רגע. כדי לחבר ביניהן משתמשים בעמודה <code>timer</code>. בייצוא של חודש יש עד כ-2.6 מיליון שורות בכל טבלה.</p>
+        <ul>
+          <li><b>שורות ריקות:</b> כשהרכב ישן, הקובץ עדיין כותב שורות, אבל כל הערכים בהן ריקים (כ-13% מהשורות). שורה ריקה פירושה „הרכב ישן”, ולא אפס.</li>
+          <li><b>פערים:</b> בחלק מהזמן אין שורות בכלל. גם זה בדרך כלל אומר שהרכב ישן.</li>
+          <li><b>כפילויות:</b> יש מעט שורות כפולות עם אותה חותמת זמן (הרבה פחות מ-0.1%). כדאי להסיר אותן.</li>
+          <li><b>אין בנתונים:</b> מיקום GPS, מצלמות, מיזוג ונתוני תא הנוסעים.</li>
+        </ul>
+      </div>`,
+    excel: `
+      <h2 id="excel">פתיחה באקסל</h2>
+      <div class="panel">
+        <ul>
+          <li>חלצו את ה-ZIP לתיקייה ופתחו את קובץ ה-CSV באקסל (לחיצה כפולה, או <b>נתונים ← מטקסט/CSV</b>). כל קובץ נכנס לגיליון אחד.</li>
+          <li>העמודה <code>timer</code> תופיע כמספר. כדי לקבל תאריך ושעה בשעון ישראל, הוסיפו עמודה עם הנוסחה שבסעיף „מתכונים” ועצבו אותה כ-<code>dd/mm/yyyy hh:mm:ss</code>.</li>
+          <li>שימו לב: <code>ds</code> הוא תאריך לפי שעון סין, ולכן לא כדאי לסנן לפיו ימים.</li>
+          <li>כדי לראות רק שורות עם נתונים, סננו את העמודה הרלוונטית ל-„לא ריק”.</li>
+          <li>ערכים עם הרבה ספרות אחרי הנקודה (למשל <code>0.20000000000004547</code>) הם רעש עיגול. עגלו אותם עם <code>ROUND</code>.</li>
+          <li><b>פרטיות:</b> בעמודה <code>vin</code> יש את מספר השלדה של הרכב. לפני ששולחים קובץ למישהו, מחקו אותה.</li>
+        </ul>
+      </div>`,
+    invalid: `
+      <h2 id="invalid">ערכים לא תקינים („סנטינלים”)</h2>
+      <div class="panel bad">
+        <p>כשחיישן לא זמין, הרכב לא משאיר את התא ריק. הוא כותב את <b>הערך המרבי של האות</b>. צריך להתעלם מהערכים האלה. בלי זה, למשל, המרחק יוצא פי 4 והאיבוד בחניה פי 3.</p>
+        <div class="tablewrap"><table>
+          <tr><th>עמודה</th><th>ערך לא תקין</th><th>טווח הגיוני</th></tr>
+          <tr><td><code>esp_vehspd</code></td><td>255</td><td>0–250</td></tr>
+          <tr><td><code>ldcu_bms_soc_disp</code></td><td>255</td><td>0–100</td></tr>
+          <tr><td><code>bms_battvolt</code></td><td>0, 1023</td><td>100–1000</td></tr>
+          <tr><td><code>bms_battcurr</code></td><td>1676.7</td><td>‎-1000–1600</td></tr>
+          <tr><td><code>ldcu_chrgpwr</code>, <code>ldcu_dstbatdisp_dynamic</code></td><td>1638.3</td><td>0–1000 / 0–1500</td></tr>
+          <tr><td><code>bms_batttempmax_gb</code>, <code>…min_gb</code></td><td>‎-40, 215</td><td>‎-39–100</td></tr>
+          <tr><td><code>eps_steeringangle</code></td><td>5773.5</td><td>‎-800–800</td></tr>
+          <tr><td><code>ldcu_tpmspr…</code></td><td>0, 701.25</td><td>100–500</td></tr>
+        </table></div>
+      </div>`,
+    prefixes: `<h2 id="prefixes">מה אומרות הקידומות בשמות</h2><p class="lead">השמות מגיעים מאותות ה-CAN של הרכב. הקידומת מציינת את הבקר ששלח את האות. חלק מהפירושים הם השערה סבירה, והם מסומנים במילה „כנראה”.</p>`,
+    recipes: `
+      <h2 id="recipes">מתכונים לאקסל</h2>
+      <div class="grid">
+        <div class="panel"><h3>זמן בשעון ישראל</h3>
+          <p>אם <code>timer</code> בעמודה C:</p>
+          <pre>=C2/86400+DATE(1970,1,1)+2/24</pre>
+          <p class="small muted">‎+2/24 בחורף. בשעון קיץ (מסוף מרץ עד סוף אוקטובר) השתמשו ב-‎+3/24. עצבו כ-<code>dd/mm/yyyy hh:mm:ss</code>.</p></div>
+        <div class="panel"><h3>הספק הסוללה (kW)</h3>
+          <p>בקובץ <code>power_energy</code>, מתח בעמודה K וזרם בעמודה L:</p>
+          <pre>=IF(AND(K2&gt;=100,K2&lt;=1000,L2&lt;1600),K2*L2/1000,"")</pre>
+          <p class="small muted">חיובי = הסוללה מתרוקנת, שלילי = נטענת (טעינה או רגנרציה).</p></div>
+        <div class="panel"><h3>אנרגיה (קוט״ש)</h3>
+          <p>שורה = שנייה, ולכן אנרגיה = סכום ההספק חלקי 3600:</p>
+          <pre>=SUMIF(T:T,"&gt;0")/3600   ← יצא מהסוללה
+=-SUMIF(T:T,"&lt;0")/3600  ← נכנס לסוללה</pre>
+          <p class="small muted">(T = עמודה חדשה עם ההספק מהמתכון הקודם, אחרי העמודה האחרונה S.)</p></div>
+        <div class="panel"><h3>ק״מ ומהירות</h3>
+          <p>מרחק = סכום המהירות חלקי 3600, בלי הערכים 255:</p>
+          <pre>=SUMIF(E:E,"&lt;=250")/3600</pre>
+          <p class="small muted">התוצאה צריכה להתאים לשינוי ב-<code>cdcu_totalodometer</code>.</p></div>
+        <div class="panel"><h3>צריכה ל-100 ק״מ</h3>
+          <pre>= אנרגיה נטו בזמן נסיעה ÷ ק״מ × 100</pre>
+          <p class="small muted">השוו לכרטיס „צריכה ממוצעת” באפליקציה.</p></div>
+        <div class="panel"><h3>האם הרכב ער?</h3>
+          <p>שורה שבה <code>bms_battvolt</code> לא ריק = הרכב ער. שורה ריקה או שנייה חסרה = הרכב ישן. בחניה כשהרכב ער הוא מושך כ-150 עד 200 וואט.</p></div>
+        <div class="panel"><h3>זמנים בטעינה</h3>
+          <p>טעינה = <code>ldcu_chrgpwr</code> גדול מ-0. השוו בין סכום <code>ldcu_chrgpwr</code>/3600 (מהמטען) לבין האנרגיה שנכנסה לסוללה, וזו יעילות הטעינה (כ-95%).</p></div>
+        <div class="panel"><h3>פתיחות דלתות</h3>
+          <p>פתיחה = מעבר מ-0 ל-1 בין שורה לשורה:</p>
+          <pre>=IF(AND(E2=1,E1=0),1,0)</pre></div>
+      </div>`,
+  },
+  en: {
+    about: `
+      <h2 id="about">How the files are organised</h2>
+      <div class="panel">
+        <p>The ZIP holds <b>3 tables</b>, each split into files that follow each other in time: <code>…_di.csv</code>, <code>…_di_part1.csv</code>, <code>…_di_part2.csv</code>. These are <b>not duplicates</b>. Each file is cut at exactly 1,000,000 rows, probably so it fits in Excel (limit 1,048,576 rows).</p>
+        <p>Each file name starts with the request id (e.g. <code>DA2026…_</code>) followed by the table name:</p>
+        <ul>
+          <li><code>dwd_opp_gdpr_veh_driving_operation_di</code>: driving and operation. Speed, accelerations, steering, pedals, gear, odometer.</li>
+          <li><code>dwd_opp_gdpr_veh_driving_power_energy_di</code>: powertrain and battery. Motor, voltage, current, SOC, charging, temperatures, range.</li>
+          <li><code>dwd_opp_gdpr_veh_driving_status_di</code>: vehicle state. Doors, windows, trunk, tire pressure.</li>
+        </ul>
+        <p><b>One row per second (1 Hz)</b> in each table; rows with the same second in the three tables describe the same moment. Join them on <code>timer</code>. A one-month export has up to about 2.6 M rows per table.</p>
+        <ul>
+          <li><b>Empty rows:</b> while the car sleeps, rows are still written but every value is empty (~13 % of rows). Empty means “asleep”, not zero.</li>
+          <li><b>Gaps:</b> some periods have no rows at all, usually also because the car was asleep.</li>
+          <li><b>Duplicates:</b> a few rows repeat the same timestamp (well under 0.1 %). Remove them.</li>
+          <li><b>Not in the data:</b> GPS location, cameras, climate control, cabin data.</li>
+        </ul>
+      </div>`,
+    excel: `
+      <h2 id="excel">Opening in Excel</h2>
+      <div class="panel">
+        <ul>
+          <li>Extract the ZIP and open a CSV in Excel (double-click, or <b>Data → From Text/CSV</b>). Each file fits on one sheet.</li>
+          <li><code>timer</code> shows as a number. Add a column with the formula in “Recipes” and format it as <code>dd/mm/yyyy hh:mm:ss</code> to get Israel date and time.</li>
+          <li>Note: <code>ds</code> is a China-time date, so don't use it to filter days.</li>
+          <li>To see only rows with data, filter the column you need to “non-blank”.</li>
+          <li>Values with long tails (e.g. <code>0.20000000000004547</code>) are rounding noise. Use <code>ROUND</code>.</li>
+          <li><b>Privacy:</b> the <code>vin</code> column holds the car's chassis number. Delete it before sharing a file.</li>
+        </ul>
+      </div>`,
+    invalid: `
+      <h2 id="invalid">Invalid values (“sentinels”)</h2>
+      <div class="panel bad">
+        <p>When a sensor is unavailable, the car does not leave the cell empty. It writes the <b>maximum value of the signal</b>. Ignore these values; otherwise, for example, distance comes out 4× too high and parked loss 3× too high.</p>
+        <div class="tablewrap"><table>
+          <tr><th>Column</th><th>Invalid value</th><th>Plausible range</th></tr>
+          <tr><td><code>esp_vehspd</code></td><td>255</td><td>0–250</td></tr>
+          <tr><td><code>ldcu_bms_soc_disp</code></td><td>255</td><td>0–100</td></tr>
+          <tr><td><code>bms_battvolt</code></td><td>0, 1023</td><td>100–1000</td></tr>
+          <tr><td><code>bms_battcurr</code></td><td>1676.7</td><td>−1000–1600</td></tr>
+          <tr><td><code>ldcu_chrgpwr</code>, <code>ldcu_dstbatdisp_dynamic</code></td><td>1638.3</td><td>0–1000 / 0–1500</td></tr>
+          <tr><td><code>bms_batttempmax_gb</code>, <code>…min_gb</code></td><td>−40, 215</td><td>−39–100</td></tr>
+          <tr><td><code>eps_steeringangle</code></td><td>5773.5</td><td>−800–800</td></tr>
+          <tr><td><code>ldcu_tpmspr…</code></td><td>0, 701.25</td><td>100–500</td></tr>
+        </table></div>
+      </div>`,
+    prefixes: `<h2 id="prefixes">What the name prefixes mean</h2><p class="lead">Names come from the car's CAN signals. The prefix is the controller that sends the signal. Some readings are educated guesses and say “probably”.</p>`,
+    recipes: `
+      <h2 id="recipes">Excel recipes</h2>
+      <div class="grid">
+        <div class="panel"><h3>Israel local time</h3>
+          <p>With <code>timer</code> in column C:</p>
+          <pre>=C2/86400+DATE(1970,1,1)+2/24</pre>
+          <p class="small muted">+2/24 in winter; use +3/24 in summer time (late March – late October). Format as <code>dd/mm/yyyy hh:mm:ss</code>.</p></div>
+        <div class="panel"><h3>Battery power (kW)</h3>
+          <p>In <code>power_energy</code>, voltage in column K, current in column L:</p>
+          <pre>=IF(AND(K2&gt;=100,K2&lt;=1000,L2&lt;1600),K2*L2/1000,"")</pre>
+          <p class="small muted">Positive = battery discharging; negative = charging (charger or regeneration).</p></div>
+        <div class="panel"><h3>Energy (kWh)</h3>
+          <p>One row = one second, so energy = sum of power ÷ 3600:</p>
+          <pre>=SUMIF(T:T,"&gt;0")/3600   ← out of the battery
+=-SUMIF(T:T,"&lt;0")/3600  ← into the battery</pre>
+          <p class="small muted">(T = a new column with the power formula above, after the last column S.)</p></div>
+        <div class="panel"><h3>Distance from speed</h3>
+          <p>Distance = sum of speed ÷ 3600, without the 255 values:</p>
+          <pre>=SUMIF(E:E,"&lt;=250")/3600</pre>
+          <p class="small muted">Should match the change in <code>cdcu_totalodometer</code>.</p></div>
+        <div class="panel"><h3>Consumption per 100 km</h3>
+          <pre>= net energy while driving ÷ km × 100</pre>
+          <p class="small muted">Compare with the app's “Average consumption” card.</p></div>
+        <div class="panel"><h3>Is the car awake?</h3>
+          <p>A row with a value in <code>bms_battvolt</code> = awake. An empty row or a missing second = asleep. Parked and awake the car draws about 150–200 W.</p></div>
+        <div class="panel"><h3>Charging</h3>
+          <p>Charging = <code>ldcu_chrgpwr</code> &gt; 0. Compare the sum of <code>ldcu_chrgpwr</code>/3600 (from the charger) with the energy into the battery: that is the charging efficiency (~95 %).</p></div>
+        <div class="panel"><h3>Door opens</h3>
+          <p>An open = a change from 0 to 1 between rows:</p>
+          <pre>=IF(AND(E2=1,E1=0),1,0)</pre></div>
+      </div>`,
+  },
+};
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+let LANG = localStorage.getItem('evda.lang') === 'en' ? 'en' : 'he';
+const tx = (o) => (o == null ? '' : typeof o === 'string' ? o : o[LANG]);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render() {
+  const L = S[LANG], P = PROSE[LANG];
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
+  document.title = L.title;
+  document.getElementById('title').textContent = L.title;
+  document.getElementById('langBtn').textContent = L.lang;
+  document.getElementById('toc').innerHTML = `<a href="index.html">${esc(L.back)}</a>` + L.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('') + `<a href="help.html">${esc(L.help)}</a>`;
+  const tag = (k) => `<span class="tag ${k}">${esc(L.tag[k])}</span>`;
+  const tables = TABLES.map(T => `
+    <h2 id="${T.id}">${esc(tx(T.file))}</h2>
+    ${T.name ? `<p class="muted small">${esc(L.file)}: <code>…_${esc(T.name)}[_partN].csv</code></p>` : ''}
+    <div class="tablewrap"><table>
+      <thead><tr>${L.th.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${T.cols.map(c => `<tr data-q="${esc((c.c + ' ' + c.he + ' ' + c.en).toLowerCase())}">
+        <td class="col"><code>${esc(c.c)}</code>${(c.tags || []).map(tag).join('')}</td>
+        <td>${tx(c)}</td>
+        <td class="mono">${esc(tx(c.u))}</td>
+        <td>${tx(c.v)}${c.bad ? `<br>${tag('inv')} <code>${esc(c.bad)}</code>` : ''}</td>
+        <td class="muted small">${tx(c.app)}</td></tr>`).join('')}</tbody>
+    </table></div>`).join('');
+  document.getElementById('content').innerHTML = `
+    <p class="lead">${esc(L.lead)} ${tag('nv')}.</p>
+    ${P.about}${P.excel}${P.invalid}
+    <div class="filter"><input id="q" placeholder="${esc(L.filter)}"></div>
+    ${tables}
+    ${P.prefixes}
+    <div class="tablewrap"><table><tbody>${PREFIXES.map(([p, d]) => `<tr><td class="col"><code>${esc(p)}</code></td><td>${esc(tx(d))}</td></tr>`).join('')}</tbody></table></div>
+    ${P.recipes}`;
+  document.getElementById('q').oninput = (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('tr[data-q]').forEach(r => { r.style.display = !q || r.dataset.q.includes(q) ? '' : 'none'; });
+  };
+}
+document.getElementById('langBtn').onclick = () => { LANG = LANG === 'he' ? 'en' : 'he'; localStorage.setItem('evda.lang', LANG); render(); };
+render();
+</script>
+</body>
+</html>

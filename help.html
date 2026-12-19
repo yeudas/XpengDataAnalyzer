@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · עזרה</title>
+<!--
+  EV Data Analyzer — help page (how to start, tabs, where data lives, how it is calculated).
+  Offline, no libraries. Language and theme follow the app (localStorage "evda.lang" / "evda.theme").
+  Styles are shared with columns-guide.html.
+-->
+<script>document.documentElement.dataset.theme = localStorage.getItem('evda.theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');</script>
+<style>
+:root,[data-theme=dark]{--bg:#060608;--panel:#121215;--panel2:#1b1b20;--line:rgba(255,255,255,.08);--text:#f4f4f6;--muted:#8f8f9b;--accent:#a78bfa;--warn:#f5a524;--bad:#f04438;--ok:#a3e635;--code:#0b0b0e;color-scheme:dark}
+[data-theme=light]{--bg:#efeef4;--panel:#ffffff;--panel2:#f4f3f8;--line:rgba(22,18,40,.09);--text:#16141d;--muted:#6c6878;--accent:#7c3aed;--warn:#d97706;--bad:#dc2626;--ok:#65a30d;--code:#f4f3f8;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0}
+header nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:5px 12px;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:20px 22px 60px}
+h2{font-size:20px;margin:34px 0 10px;padding-top:6px}
+h3{font-size:16px;margin:20px 0 8px}
+p{margin:8px 0}
+.lead{color:var(--muted);max-width:820px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin:12px 0}
+.panel.warn{border-color:var(--warn)}
+.panel.bad{border-color:var(--bad)}
+ul{margin:6px 0;padding-inline-start:22px} li{margin:3px 0}
+code,.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;direction:ltr;unicode-bidi:isolate}
+code{background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;direction:ltr;text-align:left;font-size:13px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--panel2);position:sticky;top:0;font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.col{white-space:nowrap;font-weight:600}
+td.col code{background:none;border:none;padding:0;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:9px;border:1px solid var(--line);margin-inline-start:4px;white-space:nowrap}
+.tag.empty{color:var(--muted)} .tag.nv{color:var(--warn);border-color:#7a5a1d} .tag.inv{color:var(--bad);border-color:#7a2d2d} .tag.pii{color:var(--bad);border-color:#7a2d2d}
+.muted{color:var(--muted)} .small{font-size:13px}
+.panel.bad td:not(:first-child){direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .panel.bad td:not(:first-child){text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.filter{margin:10px 0;display:flex;gap:10px;align-items:center}
+.filter input{font:inherit;color:inherit;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:6px 10px;width:280px}
+@media print{header{position:static}button,.filter{display:none}body{background:#fff;color:#000}.panel,th{background:#fff}}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:44px;margin:12px 0;min-height:32px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:600}
+.tabgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tabgrid .panel{margin:0}
+.tabgrid h3{margin:0 0 4px}
+.kbd{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:13px;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <nav id="toc"></nav>
+  <button id="langBtn"></button>
+</header>
+<main id="content"></main>
+
+<script>
+'use strict';
+/* ============================================================
+   CONTENT (HTML per language). Button names match the app's labels.
+   ============================================================ */
+const K = (s) => `<span class="kbd">${s}</span>`;
+const PAGES = {
+  he: {
+    title: 'עזרה — מנתח נתוני רכב חשמלי', lang: 'English', back: '← חזרה לאפליקציה', guide: 'מדריך עמודות',
+    toc: [['what', 'מה זה'], ['start', 'התחלה'], ['profile', 'פרופיל הרכב'], ['tabs', 'הלשוניות'], ['storage', 'איפה הנתונים'], ['browsers', 'דפדפנים'], ['update', 'עדכון גרסה'], ['how', 'איך מחושב']],
+    body: `
+<p class="lead">כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. הוא נבדק על XPENG P7+ ועל G6. אין צורך בהתקנה או באינטרנט: הכול רץ אצלכם בדפדפן, והנתונים לא נשלחים לשום מקום.</p>
+
+<h2 id="what">מה אפשר לראות</h2>
+<div class="panel"><ul>
+  <li><b>נסיעות וצריכה:</b> ק"מ, קוט"ש ל-100 ק"מ, רגנרציה וזמן לפי טווח מהירות.</li>
+  <li><b>טעינות:</b> כל טעינה, האנרגיה שעברה מהמטען ואל הסוללה, יעילות הטעינה, ו-AC מול DC.</li>
+  <li><b>איבוד בחניה:</b> כמה אנרגיה הרכב מאבד כשהוא עומד, בלילה ולפי שעה ביום, ומתי הוא לא נרדם (זקיף).</li>
+  <li><b>צמיגים:</b> לחץ קר יומי לכל גלגל, ובדיקה לדליפה איטית.</li>
+  <li><b>סגנון נהיגה:</b> בלימות והאצות חדות, דוושת גז, פתיחות דלתות וכניסות לרוורס.</li>
+  <li><b>השוואה בין תקופות:</b> למשל לפני ואחרי עדכון תוכנה.</li>
+</ul></div>
+
+<h2 id="start">איך מתחילים</h2>
+<div class="panel"><ol class="steps">
+  <li>בקשו מ-XPENG עותק של הנתונים האישיים שלכם (בקשת GDPR). תקבלו קובץ ZIP, למשל <code>DA2026….zip</code>. שמרו אותו בתיקייה במחשב. <b>אל תחלצו אותו</b>; האפליקציה קוראת את ה-ZIP כמו שהוא.</li>
+  <li>פתחו את <code>index.html</code> ב-Microsoft Edge או ב-Google Chrome.</li>
+  <li>בלשונית ${K('נתונים וייבוא')} לחצו ${K('הוספת תיקייה…')} ובחרו את התיקייה עם קובצי ה-ZIP. הייבוא לוקח בערך חצי דקה לכל חודש של נתונים.</li>
+  <li>כשתקבלו ייצוא חדש, שימו אותו באותה תיקייה ולחצו ${K('סריקה מחדש')}. רק קבצים חדשים מיובאים, וחפיפות בין ייצואים לא נספרות פעמיים. בפתיחה הבאה ייתכן שהדפדפן יבקש שוב הרשאה לתיקייה: לחצו ${K('התחברות מחדש')}.</li>
+</ol></div>
+
+<h2 id="profile">בדיקה חד-פעמית: פרופיל הרכב</h2>
+<div class="panel warn"><p>בלשונית ${K('פרופילי רכב')}:</p><ul>
+  <li><b>קיבולת סוללה שמישה:</b> לכל דגם יש פרופיל משלו, והוא נבחר אוטומטית לפי קוד הדגם שבקובץ: P7+ RWD ‏74.9 קוט"ש, ‏G6 Performance AWD ‏80.8 קוט"ש. אם הסוללה שלכם שונה, עדכנו בפרופיל. הערך הזה משמש לחישוב האיבוד בזמן שינה ולבדיקה הצולבת (שגם מציגה „קיבולת שמישה משוערת” שאפשר להיעזר בה).</li>
+  <li><b>אזור זמן:</b> ברירת המחדל היא <code>Asia/Jerusalem</code>. מחוץ לישראל, עדכנו.</li>
+</ul><p>דגמי XPENG אחרים כנראה יזוהו אוטומטית. אם לא, יופיע מסך שבו בוחרים איזו עמודה היא מהירות, SOC, מתח, זרם וכו'.</p></div>
+
+<h2 id="tabs">הלשוניות באפליקציה</h2>
+<div class="tabgrid">
+  <div class="panel"><h3>לוח בקרה</h3><p class="small">סיכום התקופה: ק"מ, צריכה, איבוד בחניה ואנרגיה שנטענה. כולל שינוי מול התקופה הקודמת באותו אורך, וגרף SOC צבוע לפי מצב.</p></div>
+  <div class="panel"><h3>נסיעות</h3><p class="small">כל נסיעה, עם מרחק, צריכה, מהירות ורגנרציה. זמן נהיגה לפי טווח מהירות, וצריכה מול מהירות ממוצעת. <b>ניתוח נסיעה:</b> בוחרים נסיעה (או לוחצים על שורה בטבלה) ומקבלים מרחקים, אנרגיה, SOC וקיבולת משתמעת, וגרפים של מהירות, הספק, מומנט, סיבובי מנוע וסוללה, לפי זמן או לפי ק"מ.</p></div>
+  <div class="panel"><h3>טעינות</h3><p class="small">כל טעינה: משך, טווח SOC, הספק, אנרגיה מהמטען ואל הסוללה, ויעילות.</p></div>
+  <div class="panel"><h3>המתנה וזקיף</h3><p class="small">הספק בחניה לפי שעה ביום (ימי חול מול סוף שבוע), ובלוקים שבהם הרכב לא נרדם. האיבוד היומי מפוצל לזקיף ולשאר.</p></div>
+  <div class="panel"><h3>לילות</h3><p class="small">00:00–06:00: כמה דקות הרכב היה ער, הספק ממוצע וירידת SOC. לילות שבהם הרכב היה ער יותר משעה מסומנים.</p></div>
+  <div class="panel"><h3>ימים</h3><p class="small">טבלה יומית: ק"מ, אנרגיה בנסיעה, בטעינה ובחניה, ובדיקה צולבת מול ה-SOC.</p></div>
+  <div class="panel"><h3>אירועי חניה</h3><p class="small">כל חניה ארוכה משעה: משך, ירידת SOC, הספק ממוצע, ואם הרכב נרדם.</p></div>
+  <div class="panel"><h3>צמיגים</h3><p class="small">לחץ קר בכל בוקר לכל גלגל, הפער בין הגלגלים, ובדיקה לדליפה איטית.</p></div>
+  <div class="panel"><h3>סגנון נהיגה</h3><p class="small">בלימות והאצות חדות, פניות, דוושת גז, פתיחות דלתות וכניסות לרוורס.</p></div>
+  <div class="panel"><h3>מנועים</h3><p class="small">הספק מכני של כל מנוע (מומנט × סיבובים): שיאים, אנרגיית הנעה ורגנרציה, חלוקה בין מנוע קדמי לאחורי ברכב עם הנעה כפולה, ונצילות מהסוללה למנועים.</p></div>
+  <div class="panel"><h3>השוואה</h3><p class="small">שני טווחי תאריכים זה לצד זה, למשל לפני ואחרי עדכון תוכנה.</p></div>
+  <div class="panel"><h3>נתונים וייבוא</h3><p class="small">תיקיות הנתונים, התקדמות הייבוא, תאריכים מכוסים ופערים, גיבוי ושחזור.</p></div>
+  <div class="panel"><h3>פרופילי רכב</h3><p class="small">קיבולת סוללה, אזור זמן, מיפוי עמודות וטווחי ערכים תקינים.</p></div>
+</div>
+<p class="small muted">בכל טבלה אפשר למיין בלחיצה על כותרת העמודה ולייצא ל-CSV. טווח התאריכים והרכב נבחרים בראש הדף.</p>
+
+<h2 id="storage">איפה הנתונים נשמרים</h2>
+<div class="panel"><ul>
+  <li>הנתונים המעובדים נשמרים <b>בדפדפן שלכם</b> (IndexedDB), ולא בתיקייה של התוכנה. לכן אפשר להעביר את התיקייה לאחרים בלי להעביר את הנתונים שלכם.</li>
+  <li>כל דפדפן שומר בנפרד. מה שיובא ב-Edge לא יופיע ב-Chrome.</li>
+  <li>ניקוי „קובצי Cookie ונתוני אתרים” בדפדפן מוחק את הנתונים. לכן מדי פעם לחצו ${K('ייצוא מסד נתונים')} ושמרו את קובץ הגיבוי. ${K('ייבוא מסד נתונים')} משחזר הכול, בלי כפילויות.</li>
+  <li>קובצי ה-ZIP המקוריים לא משתנים, לא מחולצים ולא מועתקים.</li>
+</ul></div>
+
+<h2 id="browsers">דפדפנים</h2>
+<div class="panel"><ul>
+  <li><b>Edge ו-Chrome:</b> הכול עובד, כולל זכירת התיקייה.</li>
+  <li><b>Firefox ו-Safari:</b> עובד דרך ${K('בחירת קובצי ZIP / CSV')} בכל פעם, בלי זכירת התיקייה.</li>
+</ul></div>
+
+<h2 id="update">אחרי עדכון גרסה</h2>
+<div class="panel"><p>מחליפים את הקבצים בתיקייה בגרסה החדשה. הנתונים בדפדפן נשמרים. אם מופיע בראש הדף פס צהוב ${K('ייבוא מחדש של הכול')}, לחצו עליו פעם אחת: הגרסה החדשה צריכה לקרוא שוב את הקבצים.</p></div>
+
+<h2 id="how">איך זה מחושב</h2>
+<div class="panel"><p>הכול מחושב באלגוריתם קבוע, בלי בינה מלאכותית. אותם נתונים תמיד יתנו אותן תוצאות.</p><ul>
+  <li><b>ערכים לא תקינים</b> (למשל מהירות 255 או מתח 1023) נזרקים, ושורות כפולות מוסרות.</li>
+  <li><b>אנרגיה</b> = מתח × זרם, מסוכם שנייה אחר שנייה. <b>מרחק</b> = המהירות, מסוכמת שנייה אחר שנייה.</li>
+  <li><b>כל דקה מסווגת:</b>
+    <ul>
+      <li>נסיעה: המהירות גדולה מ-0.</li>
+      <li>טעינה: יש הספק טעינה.</li>
+      <li>ער בחניה: יש נתונים, אבל הרכב לא נוסע ולא נטען.</li>
+      <li>ישן: אין נתונים יותר מ-5 דקות. האיבוד בזמן שינה = ירידת ה-SOC × הקיבולת השמישה.</li>
+    </ul></li>
+  <li><b>זקיף</b> מזוהה בעקיפין, כי אין בנתונים אות של „זקיף פעיל”: רכב שער בחניה 2.5 שעות ומעלה בלי לישון.</li>
+  <li><b>בדיקה צולבת:</b> האנרגיה מהמתח והזרם מושווית לירידת ה-SOC (בלוח הבקרה).</li>
+</ul>
+<p class="small muted">אלה חישובים והערכות מתוך הנתונים הגולמיים, לא נתונים רשמיים של XPENG. ב-<a href="columns-guide.html">מדריך העמודות</a> מוסבר מה כל עמודה אומרת ואיך לחשב לבד באקסל.</p></div>`,
+  },
+  en: {
+    title: 'Help — EV Data Analyzer', lang: 'עברית', back: '← Back to the app', guide: 'Column guide',
+    toc: [['what', 'What it does'], ['start', 'Getting started'], ['profile', 'Vehicle profile'], ['tabs', 'Tabs'], ['storage', 'Where data lives'], ['browsers', 'Browsers'], ['update', 'Updating'], ['how', 'How it is calculated']],
+    body: `
+<p class="lead">A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested on the XPENG P7+ and G6. No install and no internet needed: everything runs in your browser, and your data never leaves your computer.</p>
+
+<h2 id="what">What you can see</h2>
+<div class="panel"><ul>
+  <li><b>Trips and consumption:</b> km, kWh/100 km, regeneration, time per speed band.</li>
+  <li><b>Charging:</b> every session, energy from the charger and into the battery, charging efficiency, AC vs DC.</li>
+  <li><b>Parked loss:</b> how much energy the car loses standing still, at night and by hour of day, and when it never falls asleep (sentry).</li>
+  <li><b>Tires:</b> daily cold pressure per wheel and a slow-leak check.</li>
+  <li><b>Driving style:</b> hard braking and acceleration, accelerator pedal, door opens, reverse entries.</li>
+  <li><b>Comparing periods:</b> for example before and after a software update.</li>
+</ul></div>
+
+<h2 id="start">Getting started</h2>
+<div class="panel"><ol class="steps">
+  <li>Ask XPENG for a copy of your personal data (GDPR request). You get a ZIP file, e.g. <code>DA2026….zip</code>. Save it in a folder. <b>Don't extract it</b>; the app reads the ZIP as is.</li>
+  <li>Open <code>index.html</code> in Microsoft Edge or Google Chrome.</li>
+  <li>On the ${K('Data &amp; import')} tab, click ${K('Add folder…')} and choose the folder with the ZIP files. Importing takes about half a minute per month of data.</li>
+  <li>When a new export arrives, put it in the same folder and click ${K('Rescan')}. Only new files are imported, and overlapping exports are never counted twice. On later launches the browser may ask for folder permission again: click ${K('Reconnect')}.</li>
+</ol></div>
+
+<h2 id="profile">Check once: the vehicle profile</h2>
+<div class="panel warn"><p>On the ${K('Vehicle profiles')} tab:</p><ul>
+  <li><b>Usable battery:</b> each model has its own profile, picked automatically from the model code in the file: P7+ RWD 74.9 kWh, G6 Performance AWD 80.8 kWh. If your battery differs, change it in the profile. It is used for the energy lost while asleep and for the cross-check (which also shows an “implied usable capacity” you can use as a guide).</li>
+  <li><b>Time zone:</b> the default is <code>Asia/Jerusalem</code>. Change it if you live elsewhere.</li>
+</ul><p>Other XPENG models are probably detected automatically. If not, a screen appears where you pick which column is speed, SOC, voltage, current, etc.</p></div>
+
+<h2 id="tabs">The tabs</h2>
+<div class="tabgrid">
+  <div class="panel"><h3>Dashboard</h3><p class="small">Summary of the period: km, consumption, parked loss, energy charged. Includes the change vs the previous period of the same length, and a SOC chart coloured by state.</p></div>
+  <div class="panel"><h3>Trips</h3><p class="small">Every trip with distance, consumption, speed and regeneration. Driving time per speed band, and consumption vs average speed. <b>Trip analysis:</b> pick a trip (or click a table row) for distances, energy, SOC and implied capacity, plus charts of speed, power, torque, motor rpm and battery, by time or by km.</p></div>
+  <div class="panel"><h3>Charging</h3><p class="small">Every session: duration, SOC window, power, energy from the charger and into the battery, efficiency.</p></div>
+  <div class="panel"><h3>Standby &amp; sentry</h3><p class="small">Parked power by hour of day (workdays vs weekend), and blocks where the car never slept. Daily loss split into sentry and other.</p></div>
+  <div class="panel"><h3>Nights</h3><p class="small">00:00–06:00: minutes awake, average power, SOC drop. Nights awake for more than an hour are flagged.</p></div>
+  <div class="panel"><h3>Days</h3><p class="small">Daily table: km, energy for driving, charging and parked, and a cross-check against SOC.</p></div>
+  <div class="panel"><h3>Parked events</h3><p class="small">Every parked period over 1 hour: duration, SOC drop, average power, whether the car slept.</p></div>
+  <div class="panel"><h3>Tires</h3><p class="small">Cold pressure every morning per wheel, the spread between wheels, and a slow-leak check.</p></div>
+  <div class="panel"><h3>Driving style</h3><p class="small">Hard braking and acceleration, cornering, accelerator pedal, door opens, reverse entries.</p></div>
+  <div class="panel"><h3>Motors</h3><p class="small">Mechanical power of each motor (torque × rpm): peaks, driving and regeneration energy, the front / rear split on AWD cars, and battery-to-motor efficiency.</p></div>
+  <div class="panel"><h3>Compare</h3><p class="small">Two date ranges side by side, e.g. before and after a software update.</p></div>
+  <div class="panel"><h3>Data &amp; import</h3><p class="small">Data folders, import progress, covered dates and gaps, backup and restore.</p></div>
+  <div class="panel"><h3>Vehicle profiles</h3><p class="small">Battery capacity, time zone, column mapping, valid value ranges.</p></div>
+</div>
+<p class="small muted">Every table sorts when you click a column header and exports to CSV. Choose the date range and vehicle at the top of the page.</p>
+
+<h2 id="storage">Where the data is stored</h2>
+<div class="panel"><ul>
+  <li>Processed data is stored <b>in your browser</b> (IndexedDB), not in the app folder. So you can share the folder without sharing your data.</li>
+  <li>Each browser stores its own copy. What you import in Edge does not appear in Chrome.</li>
+  <li>Clearing the browser's “cookies and site data” deletes it. So now and then click ${K('Export database')} and keep the backup file. ${K('Import database')} restores everything, without duplicates.</li>
+  <li>Your original ZIP files are never changed, extracted or copied.</li>
+</ul></div>
+
+<h2 id="browsers">Browsers</h2>
+<div class="panel"><ul>
+  <li><b>Edge and Chrome:</b> everything works, including remembering the folder.</li>
+  <li><b>Firefox and Safari:</b> works through ${K('Choose ZIP / CSV files')} each time, without remembering the folder.</li>
+</ul></div>
+
+<h2 id="update">After updating to a new version</h2>
+<div class="panel"><p>Replace the files in the folder with the new version. Your data in the browser is kept. If a yellow ${K('Re-import everything')} bar appears at the top, click it once: the new version needs to read the files again.</p></div>
+
+<h2 id="how">How it is calculated</h2>
+<div class="panel"><p>Everything is computed by a fixed algorithm, with no AI. The same data always gives the same results.</p><ul>
+  <li><b>Invalid values</b> (e.g. speed 255, voltage 1023) are dropped, and duplicate rows removed.</li>
+  <li><b>Energy</b> = voltage × current, summed second by second. <b>Distance</b> = speed, summed second by second.</li>
+  <li><b>Every minute is classified:</b>
+    <ul>
+      <li>Driving: speed above 0.</li>
+      <li>Charging: charging power present.</li>
+      <li>Parked-awake: data present, but the car is not driving or charging.</li>
+      <li>Asleep: no data for more than 5 minutes. Energy while asleep = SOC drop × usable capacity.</li>
+    </ul></li>
+  <li><b>Sentry</b> is detected indirectly, because the data has no “sentry on” signal: parked and awake for 2.5 hours or more without sleeping.</li>
+  <li><b>Cross-check:</b> energy from voltage and current is compared with the SOC drop (on the dashboard).</li>
+</ul>
+<p class="small muted">These are calculations and estimates from the raw data, not official XPENG figures. The <a href="columns-guide.html">column guide</a> explains what each column means and how to calculate things yourself in Excel.</p></div>`,
+  },
+};
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+let LANG = localStorage.getItem('evda.lang') === 'en' ? 'en' : 'he';
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function render() {
+  const L = PAGES[LANG];
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
+  document.title = L.title;
+  document.getElementById('title').textContent = L.title;
+  document.getElementById('langBtn').textContent = L.lang;
+  document.getElementById('toc').innerHTML = `<a href="index.html">${esc(L.back)}</a>` + L.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('') + `<a href="columns-guide.html">${esc(L.guide)}</a>`;
+  document.getElementById('content').innerHTML = L.body;
+}
+document.getElementById('langBtn').onclick = () => { LANG = LANG === 'he' ? 'en' : 'he'; localStorage.setItem('evda.lang', LANG); render(); };
+render();
+</script>
+</body>
+</html>

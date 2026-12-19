@@ -1,0 +1,120 @@
+# XPENG Data Analyzer
+
+**▶ [Run it in your browser](https://yeudas.github.io/XpengDataAnalyzer/)** · **⬇ [Download (ZIP)](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**
+
+Analyze the personal-data (GDPR) export you can request from XPENG: trips, consumption, charging, energy lost while parked, sentry, tires, driving style and motor power. Hebrew and English, dark and light theme.
+
+<div dir="rtl">
+
+## עברית
+
+### מה זה
+כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. נבדק על XPENG P7+ RWD ועל G6 Performance AWD.
+
+**מה אפשר לראות:**
+- **נסיעות:** מרחק, צריכה, רגנרציה ומהירויות. בנוסף, ניתוח של כל נסיעה בנפרד, עם גרפים של מהירות, הספק, מומנט, סיבובי מנוע וסוללה, לפי זמן או לפי ק"מ.
+- **טעינות:** כל טעינה, האנרגיה מהמטען ואל הסוללה, ויעילות הטעינה.
+- **המתנה וזקיף:** כמה אנרגיה הרכב מאבד בחניה, לפי לילה ולפי שעה ביום, ומתי הוא לא נרדם.
+- **מנועים:** הספק מכני של כל מנוע, וחלוקה בין קדמי לאחורי ברכב עם הנעה כפולה.
+- **צמיגים וסגנון נהיגה:** לחץ קר יומי ובדיקת דליפה; בלימות והאצות חדות, דוושת גז ופתיחות דלתות.
+- **השוואה בין תקופות:** למשל לפני ואחרי עדכון תוכנה.
+
+### איך מתחילים
+1. בקשו מ-XPENG עותק של הנתונים האישיים שלכם (בקשת GDPR). תקבלו קובץ ZIP. **אל תחלצו אותו.**
+2. פתחו את האפליקציה באחת משתי הדרכים:
+   - **[הרצה ישירה בדפדפן](https://yeudas.github.io/XpengDataAnalyzer/)**, או
+   - **[הורדה](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**, חילוץ, ולחיצה כפולה על `index.html`. כך האפליקציה עובדת גם בלי אינטרנט.
+3. בלשונית „נתונים וייבוא” לחצו „הוספת תיקייה…” ובחרו את התיקייה עם קובצי ה-ZIP.
+
+כל ההוראות נמצאות גם בתוך האפליקציה, בכפתור „?”.
+
+### פרטיות
+**הנתונים לא עולים לשום מקום, גם כשמריצים מהקישור.** הקבצים נקראים ומעובדים בדפדפן שלכם, והתוצאות נשמרות רק אצלכם. GitHub רק מגיש את קובצי התוכנה. קובצי ה-ZIP המקוריים לא משתנים.
+
+### דגמים
+| דגם | קוד בקובץ | קיבולת סוללה (מפרט) |
+|---|---|---|
+| XPENG P7+ RWD | `F57a` | 74.9 קוט"ש |
+| XPENG G6 Performance AWD | `F30b` | 80.8 קוט"ש |
+
+לדגמים אחרים: הפרופיל מזוהה לפי שמות העמודות. בדקו את הקיבולת בלשונית „פרופילי רכב”.
+
+### דפדפנים
+Edge ו-Chrome: הכול עובד, כולל זכירת תיקיית הנתונים. Firefox ו-Safari: עובד דרך בחירת קבצים.
+
+### איך זה מחושב
+באלגוריתם קבוע, בלי בינה מלאכותית:
+- **אנרגיה:** מתח × זרם, בכל שנייה.
+- **מרחק:** אינטגרל של המהירות.
+- **שינה:** לא מתקבלים נתונים יותר מ-5 דקות.
+- **זקיף:** הרכב ער בחניה 2.5 שעות ומעלה בלי לישון.
+
+הפירוט המלא נמצא בעזרה, ומה כל עמודה בקובץ אומרת מוסבר ב[מדריך העמודות](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html).
+אלה חישובים והערכות מתוך הנתונים הגולמיים, לא נתונים רשמיים של XPENG.
+
+</div>
+
+## English
+
+### What it is
+A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested on the XPENG P7+ RWD and G6 Performance AWD.
+
+**What you can see:**
+- **Trips:** distance, consumption, regeneration and speeds. Plus a per-trip analysis with charts of speed, power, torque, motor rpm and battery, by time or by distance.
+- **Charging:** every session, energy from the charger and into the battery, charging efficiency.
+- **Standby & sentry:** energy lost while parked, per night and by hour of day, and when the car never falls asleep.
+- **Motors:** mechanical power per motor, and the front / rear split on AWD cars.
+- **Tires and driving style:** daily cold pressure and a slow-leak check; hard braking and acceleration, accelerator pedal, door opens.
+- **Comparing periods:** for example before and after a software update.
+
+### Getting started
+1. Ask XPENG for a copy of your personal data (GDPR request). You get a ZIP file. **Don't extract it.**
+2. Open the app in one of two ways:
+   - **[Run it in your browser](https://yeudas.github.io/XpengDataAnalyzer/)**, or
+   - **[Download it](https://github.com/yeudas/XpengDataAnalyzer/archive/refs/heads/main.zip)**, extract, and double-click `index.html`. This way it also works without internet.
+3. On the “Data & import” tab click “Add folder…” and choose the folder with the ZIP files.
+
+All instructions are also inside the app, under the “?” button.
+
+### Privacy
+**Your data never leaves your computer, even when you run the app from the link.** Files are read and processed in your browser, and results are stored only there. GitHub only serves the program files. Your original ZIP files are never changed.
+
+### Models
+| Model | Code in the file | Battery (spec) |
+|---|---|---|
+| XPENG P7+ RWD | `F57a` | 74.9 kWh |
+| XPENG G6 Performance AWD | `F30b` | 80.8 kWh |
+
+Other models: the profile is detected from the column names. Check the battery capacity on the “Vehicle profiles” tab.
+
+### Browsers
+Edge and Chrome: everything works, including remembering the data folder. Firefox and Safari: work through choosing files.
+
+### How it is calculated
+By a fixed algorithm, with no AI:
+- **Energy:** voltage × current, every second.
+- **Distance:** the integral of speed.
+- **Asleep:** no data for more than 5 minutes.
+- **Sentry:** awake while parked for 2.5 hours or more without sleeping.
+
+The full details are in the in-app help, and the [column guide](https://yeudas.github.io/XpengDataAnalyzer/columns-guide.html) explains every column in the export.
+These are calculations and estimates from the raw data, not official XPENG figures.
+
+## Files
+| File | |
+|---|---|
+| `index.html` | The app (single file; no install, no server, no build) |
+| `chart.umd.min.js` | Chart library, must stay next to `index.html` |
+| `help.html` | Help |
+| `columns-guide.html` | Column guide |
+| `README.txt` | Short pointer for people who downloaded the folder |
+| `THIRD_PARTY_LICENSES.txt` | Licenses of Chart.js and fflate |
+
+## License and credits
+MIT — see [LICENSE](LICENSE). Provided “as is”, without warranty.
+
+Third-party libraries, both MIT-licensed (full license texts in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)):
+- [Chart.js](https://www.chartjs.org) 4.4.7 (`chart.umd.min.js`)
+- [fflate](https://github.com/101arrowz/fflate) 0.8.2 (inlined in `index.html`)
+
+Not affiliated with or endorsed by XPENG.
