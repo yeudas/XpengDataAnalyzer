@@ -111,7 +111,7 @@ const PAGES = {
   <div class="panel"><h3>נסיעות</h3><p class="small">כל נסיעה, עם מרחק, צריכה, מהירות ורגנרציה. זמן נהיגה לפי טווח מהירות, וצריכה מול מהירות ממוצעת. <b>ניתוח נסיעה:</b> בוחרים נסיעה (או לוחצים על שורה בטבלה) ומקבלים מרחקים, אנרגיה, SOC וקיבולת משתמעת, וגרפים של מהירות, הספק, מומנט, סיבובי מנוע וסוללה, לפי זמן או לפי ק"מ.</p></div>
   <div class="panel"><h3>טעינות</h3><p class="small">כל טעינה: משך, טווח SOC, הספק, אנרגיה מהמטען ואל הסוללה, ויעילות.</p></div>
   <div class="panel"><h3>המתנה וזקיף</h3><p class="small">הספק בחניה לפי שעה ביום (ימי חול מול סוף שבוע), ובלוקים שבהם הרכב לא נרדם. האיבוד היומי מפוצל לזקיף ולשאר.</p></div>
-  <div class="panel"><h3>לילות</h3><p class="small">מ-00:00 עד 06:00, למשל הלילה 26–27.11 נמדד בבוקר 27.11: כמה דקות הרכב היה ער, הספק ממוצע וירידת SOC. אדום = ער יותר משעה בלי נסיעה ובלי טעינה; ירוק = נטען.</p></div>
+  <div class="panel"><h3>לילות</h3><p class="small">מ-00:00 עד 06:00, למשל הלילה 26–27.11 נמדד בבוקר 27.11: כמה דקות הרכב היה ער, הספק ממוצע וירידת SOC. אדום = ער יותר משעה במצטבר, בהתעוררויות נפרדות; כחול = ער ברצף 2.5 שעות ומעלה, כנראה זקיף; ירוק = נטען.</p></div>
   <div class="panel"><h3>ימים</h3><p class="small">טבלה יומית: ק"מ, אנרגיה בנסיעה, בטעינה ובחניה, ובדיקה צולבת מול ה-SOC.</p></div>
   <div class="panel"><h3>אירועי חניה</h3><p class="small">כל חניה ארוכה משעה: משך, ירידת SOC, הספק ממוצע, ואם הרכב נרדם.</p></div>
   <div class="panel"><h3>צמיגים</h3><p class="small">לחץ קר בכל בוקר לכל גלגל, הפער בין הגלגלים, ובדיקה לדליפה איטית.</p></div>
@@ -192,7 +192,7 @@ const PAGES = {
   <div class="panel"><h3>Trips</h3><p class="small">Every trip with distance, consumption, speed and regeneration. Driving time per speed band, and consumption vs average speed. <b>Trip analysis:</b> pick a trip (or click a table row) for distances, energy, SOC and implied capacity, plus charts of speed, power, torque, motor rpm and battery, by time or by km.</p></div>
   <div class="panel"><h3>Charging</h3><p class="small">Every session: duration, SOC window, power, energy from the charger and into the battery, efficiency.</p></div>
   <div class="panel"><h3>Standby &amp; sentry</h3><p class="small">Parked power by hour of day (workdays vs weekend), and blocks where the car never slept. Daily loss split into sentry and other.</p></div>
-  <div class="panel"><h3>Nights</h3><p class="small">00:00–06:00 (the night 26–27/11 is measured on the morning of 27/11): minutes awake, average power, SOC drop. Red = awake for more than an hour without driving or charging; green = charging.</p></div>
+  <div class="panel"><h3>Nights</h3><p class="small">00:00–06:00 (the night 26–27/11 is measured on the morning of 27/11): minutes awake, average power, SOC drop. Red = awake for more than an hour in total, in separate wake-ups; blue = awake 2.5 hours or more without a break, probably sentry; green = charging.</p></div>
   <div class="panel"><h3>Days</h3><p class="small">Daily table: km, energy for driving, charging and parked, and a cross-check against SOC.</p></div>
   <div class="panel"><h3>Parked events</h3><p class="small">Every parked period over 1 hour: duration, SOC drop, average power, whether the car slept.</p></div>
   <div class="panel"><h3>Tires</h3><p class="small">Cold pressure every morning per wheel, the spread between wheels, and a slow-leak check.</p></div>

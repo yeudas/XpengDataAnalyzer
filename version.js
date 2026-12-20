@@ -4,6 +4,9 @@
  * Plain text only. v: "major.minor" — raise minor each push; raise major for a big change.
  */
 window.APP_RELEASES = [
+  { v: '1.7', date: '2026-12-20',
+    en: ['Nights: a new blue colour for a car that stayed awake 2.5 hours or more without a break, probably because sentry was on. Red is now only for nights with separate wake-ups.'],
+    he: ['לילות: צבע כחול חדש לרכב שהיה ער 2.5 שעות ומעלה ברצף, כנראה כי הזקיף פעל. אדום נשאר רק ללילות עם התעוררויות נפרדות.'] },
   { v: '1.6', date: '2026-12-20',
     en: ['Version number in the app, and release notes in the help page.'],
     he: ['מספר גרסה באפליקציה, והערות גרסה בדף העזרה.'] },
