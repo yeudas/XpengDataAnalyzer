@@ -687,7 +687,7 @@ class LineParser {
     // per-second event counters (see EX layout)
     const ix = (k) => (C[k] ? cols.indexOf(C[k]) : -1);
     const ev = { la: ix('longAccel'), lt: ix('latAccel'), ped: ix('accelPedal'), gear: ix('gear'), tr: ix('trunk'), doors: ['doorDriver', 'doorPassenger', 'doorRL', 'doorRR'].map(ix),
-      gScale: P.accelUnit === 'ms2' ? 1 / 9.81 : 1, gearR: P.gearCodes && P.gearCodes.R != null && P.gearCodes.R !== '' ? +P.gearCodes.R : null };
+      gScale: P.accelUnit === 'ms2' ? 1 / 9.81 : 1, trOpen: P.trunkOpen != null ? +P.trunkOpen : 1, gearR: P.gearCodes && P.gearCodes.R != null && P.gearCodes.R !== '' ? +P.gearCodes.R : null };
     ev.any = isp >= 0 || ev.la >= 0 || ev.lt >= 0 || ev.ped >= 0 || ev.gear >= 0 || ev.tr >= 0 || ev.doors.some(i => i >= 0);
     this.edge = { pa: [false, false, false], pb: [false, false, false], doors: [null, null, null, null], tr: null, gear: null };
     if (mF) mF.k = names.indexOf('_pmf_kw');
@@ -717,7 +717,7 @@ class LineParser {
     const ped = num(ev.ped);
     if (moving && ped > 0 && ped <= 100) x()[15 + Math.min(19, Math.floor(ped / 5))]++;
     for (let j = 0; j < 4; j++) { const v = num(ev.doors[j]); if (v === 0 || v === 1) { if (v === 1 && E.doors[j] === 0) x()[35 + j]++; E.doors[j] = v; } }
-    const tr = num(ev.tr); if (tr === 0 || tr === 1) { if (tr === 1 && E.tr === 0) x()[39]++; E.tr = tr; }
+    const tr = num(ev.tr); if (tr === tr) { if (tr === ev.trOpen && E.tr != null && E.tr !== ev.trOpen) x()[39]++; E.tr = tr; }
     const g = num(ev.gear);
     if (g === g && ev.gearR != null) { if (g === ev.gearR && E.gear != null && E.gear !== ev.gearR) x()[40]++; E.gear = g; }
   }
@@ -910,13 +910,14 @@ const DEFAULT_VALID_RANGES = {
  * because of losses inside the battery. LFP SOC display is coarse, so treat the check as ± several %.
  */
 const XPENG_P7PLUS = {
-  id: 'xpeng-p7plus', name: 'XPENG P7+ RWD', builtin: true, pver: 6,
+  id: 'xpeng-p7plus', name: 'XPENG P7+ RWD', builtin: true, pver: 7,
   vmodels: ['F57a'],                       // values of the model column that belong to this profile
   usableKWh: 74.9, timeZone: 'Asia/Jerusalem',
   timeColumn: 'timer', timeFormat: 'unix_s',
   vinColumn: 'vin', modelColumn: 'vmodel',
   currentSign: 'auto',
   gearCodes: { D: 1, N: 2, R: 3, P: 4 },    // ldcu_currentgearlev
+  trunkOpen: 5,                             // rdm_tropenersts is a state code: 1 closed, 2 opening, 5 open, 6 closing, 9 latch moving (seen on the P7; empty on P7+ / G6)
   accelUnit: 'g',                           // esp_vehlongaccel / lateral: g, positive = speeding up (checked against Δspeed)
   validRanges: DEFAULT_VALID_RANGES,
   ignoreColumns: ['vin', 'vmodel', 'timer', 'ds'],
@@ -939,9 +940,14 @@ const XPENG_P7PLUS = {
 };
 // G6 Performance AWD after the 2025 facelift (model code F30b) — the only G6 tested so far.
 const XPENG_G6_PERF = { ...structuredClone(XPENG_P7PLUS), id: 'xpeng-g6-perf', name: 'XPENG G6 Performance AWD', vmodels: ['F30b'], usableKWh: 80.8 };
-const DEFAULT_PROFILES = [XPENG_P7PLUS, XPENG_G6_PERF];
+// P7 (not P7+), model code E28A: 86.2 kWh gross / 82.7 net, NCM, 400 V. All trims in the XPENG Israel brochure share this pack.
+// Its export has no motor rpm / torque.
+const XPENG_P7 = { ...structuredClone(XPENG_P7PLUS), id: 'xpeng-p7', name: 'XPENG P7', vmodels: ['E28A'], usableKWh: 82.7 };
+// Same export format but a model code we do not know: capacity is only a placeholder, the user should set it.
+const XPENG_OTHER = { ...structuredClone(XPENG_P7PLUS), id: 'xpeng-other', name: 'XPENG (other model)', vmodels: [], usableKWh: 75 };
+const DEFAULT_PROFILES = [XPENG_P7PLUS, XPENG_G6_PERF, XPENG_P7, XPENG_OTHER];
 /** Built-in profile for a model code (vmodel), if any. */
-const profileForModel = (model) => (model ? PROFILES.find(p => (p.vmodels || []).includes(String(model).trim())) : null);
+const profileForModel = (model) => (model ? PROFILES.find(p => p.builtin && (p.vmodels || []).includes(String(model).trim())) : null);
 /** Chart / segment colours per theme (CSS colours live in the <style> variables). */
 const THEMES = {
   dark: {
@@ -1075,6 +1081,7 @@ const I18N = {
     map_files: 'Files', map_existing: 'Base on profile', map_new: '— new profile —', map_save: 'Save profile and import', map_skip: 'Skip these files', map_need: 'Choose the timestamp column.', map_sample: 'e.g.',
     no_chart: 'Chart.js was not found. Put chart.umd.min.js next to index.html.', err: 'Error: {msg}',
     // topic dashboards
+    no_motor: 'This car\'s export has no motor data (the rpm and torque columns are empty), so motor power cannot be calculated. Battery power is shown in the trip analysis.',
     tab_motors: 'Motors', mc_rear: 'Rear motor — peak', mc_front: 'Front motor — peak', mc_sub: '{d} kWh driving · {g} kWh regenerated', mc_regen_peak: 'peak regeneration {r} kW',
     mc_front_active: 'working {p}% of the time on the move', mc_front_none: 'No front motor, or never used',
     mc_split: 'Front motor share of driving energy', mc_split_sub: 'rear motor {p}%',
@@ -1196,6 +1203,7 @@ const I18N = {
     map_files: 'קבצים', map_existing: 'על בסיס פרופיל', map_new: '— פרופיל חדש —', map_save: 'שמירת הפרופיל וייבוא', map_skip: 'דילוג על הקבצים', map_need: 'בחרו את עמודת חותמת הזמן.', map_sample: 'לדוגמה',
     no_chart: 'Chart.js לא נמצא. שימו את chart.umd.min.js ליד index.html.', err: 'שגיאה: {msg}',
     // לוחות לפי נושא
+    no_motor: 'אין בקובץ של הרכב הזה נתוני מנוע (עמודות הסיבובים והמומנט ריקות), ולכן אי אפשר לחשב את הספק המנועים. הספק הסוללה מוצג בניתוח הנסיעה.',
     tab_motors: 'מנועים', mc_rear: 'מנוע אחורי — שיא', mc_front: 'מנוע קדמי — שיא', mc_sub: '{d} קוט״ש הנעה · {g} קוט״ש רגנרציה', mc_regen_peak: 'רגנרציה מרבית {r} kW',
     mc_front_active: 'פעיל ב-{p}% מזמן התנועה', mc_front_none: 'אין מנוע קדמי, או שלא הופעל',
     mc_split: 'חלק המנוע הקדמי באנרגיית ההנעה', mc_split_sub: 'מנוע אחורי {p}%',
@@ -1445,7 +1453,7 @@ async function loadProfiles() {
       p.columns = { ...d.columns, ...p.columns };
       p.validRanges = { ...structuredClone(d.validRanges), ...p.validRanges };
       p.knownColumns = [...new Set([...(p.knownColumns || []), ...d.knownColumns])];
-      for (const k of ['gearCodes', 'accelUnit']) if (p[k] == null) p[k] = structuredClone(d[k]);
+      for (const k of ['gearCodes', 'accelUnit', 'trunkOpen']) if (p[k] == null) p[k] = structuredClone(d[k]);
       if ((p.pver || 1) < 5) {               // v5: one profile per model
         delete p.models;
         p.vmodels = structuredClone(d.vmodels);
@@ -1474,7 +1482,9 @@ function detectProfile(header, sample) {
   const mi = best.modelColumn ? header.indexOf(best.modelColumn) : -1;
   const m = mi >= 0 && sample && sample[0] ? sample[0][mi] : null;
   const byModel = profileForModel(m);
-  return byModel && profileScore(byModel, header) >= 0.6 ? byModel : best;
+  if (byModel && profileScore(byModel, header) >= 0.6) return byModel;
+  // unknown model code: never label it as one of the known cars
+  return (m && best.builtin && PROFILES.find(p => p.id === XPENG_OTHER.id)) || best;
 }
 
 /* ============================================================
@@ -2461,7 +2471,8 @@ function renderTopics() {
     card(t('sc_doors'), nf(S.doors.reduce((s, v) => s + v, 0), 0), '', esc(t('sc_doors_sub', { d: nf(S.doors[0], 0) })));
   // motors
   const MO = A.motors;
-  $('#cards-motors').innerHTML = !MO ? reimport :
+  $('#tab-motors .grid2').style.display = MO ? '' : 'none';
+  $('#cards-motors').innerHTML = !MO ? (UI.oldParser ? reimport : `<p class="muted">${esc(t('no_motor'))}</p>`) :
     card(t('mc_rear'), nf(MO.rear.max, 0), 'kW', esc(t('mc_sub', { d: nf(MO.rear.drive, 1), g: nf(MO.rear.regen, 1) })) + '<br>' + esc(t('mc_regen_peak', { r: nf(-MO.rear.min, 0) })), '', { icon: 'motor' }) +
     (MO.hasFront
       ? card(t('mc_front'), nf(MO.front.max, 0), 'kW', esc(t('mc_sub', { d: nf(MO.front.drive, 1), g: nf(MO.front.regen, 1) })) + '<br>' + esc(t('mc_front_active', { p: nf(MO.frontActivePct, 1) })), '', { icon: 'motor' })
@@ -2488,6 +2499,7 @@ function renderTripDetail() {
   document.querySelectorAll('#tripAxis button').forEach(b => b.classList.toggle('on', b.dataset.axis === UI.tripAxis));
   const trip = A.trips.find(x => x.a === UI.trip), D = tripDetail(A, trip);
   const sub = (...parts) => parts.filter(Boolean).map(esc).join('<br>');
+  for (const id of ['#chTdTorque', '#chTdRpm']) $(id).closest('.panel').style.display = D.hasMotor ? '' : 'none';
   $('#cards-trip').innerHTML =
     card(t('td_c_dist'), nf(D.km, 1), t('unit_km'), sub(D.kmOdo != null && t('td_c_odo', { o: nf(D.kmOdo, 0) }), t('td_c_time', { d: nf(D.durMin, 0), m: nf(D.driveMin, 0) })), '', { icon: 'route' }) +
     card(t('td_c_speed'), nf(D.avgSpd, 0), t('unit_kmh'), sub(t('td_c_speed_max', { x: nf(D.maxSpd, 0) })), '', { icon: 'gauge' }) +
@@ -2518,16 +2530,17 @@ function drawTripDetail(A) {
   mk('#chTdSpeed', 'tdSpeed', [
     L(t('avg'), m => m.spd, COL.D, { fill: 'origin', backgroundColor: COL.Dfill }),
     L(t('peak'), m => m.spdMax, COL.D, peak)], t('unit_kmh'));
-  const pw = [L(t('ds_rear') + ' · ' + t('avg'), m => m.pr, COL.D), L(t('ds_rear') + ' · ' + t('peak'), m => m.prMax, COL.D, peak), L(t('ds_rear') + ' · ' + t('low'), m => m.prMin, COL.D, low)];
+  const hasM = ms.some(m => m.prMax != null || m.tqR != null);
+  const pw = !hasM ? [] : [L(t('ds_rear') + ' · ' + t('avg'), m => m.pr, COL.D), L(t('ds_rear') + ' · ' + t('peak'), m => m.prMax, COL.D, peak), L(t('ds_rear') + ' · ' + t('low'), m => m.prMin, COL.D, low)];
   if (hasF) pw.push(L(t('ds_front') + ' · ' + t('avg'), m => m.pf, COL.C), L(t('ds_front') + ' · ' + t('peak'), m => m.pfMax, COL.C, peak));
   pw.push(L(t('ds_battery') + ' · ' + t('avg'), m => (m.pkw == null ? null : posDis ? m.pkw : -m.pkw), COL.P, { borderWidth: 1.4 }));
   mk('#chTdPower', 'tdPower', pw, 'kW');
   const tq = [L(t('ds_rear') + ' · ' + t('avg'), m => m.tqR, COL.D), L(t('ds_rear') + ' · ' + t('peak'), m => m.tqRMax, COL.D, peak), L(t('ds_rear') + ' · ' + t('low'), m => m.tqRMin, COL.D, low)];
   if (hasF) tq.push(L(t('ds_front') + ' · ' + t('avg'), m => m.tqF, COL.C), L(t('ds_front') + ' · ' + t('peak'), m => m.tqFMax, COL.C, peak), L(t('ds_front') + ' · ' + t('low'), m => m.tqFMin, COL.C, low));
-  mk('#chTdTorque', 'tdTorque', tq, 'Nm');
+  if (hasM) mk('#chTdTorque', 'tdTorque', tq, 'Nm');
   const rp = [L(t('ds_rear') + ' · ' + t('avg'), m => m.rpmR, COL.D), L(t('ds_rear') + ' · ' + t('peak'), m => m.rpmRMax, COL.D, peak)];
   if (hasF) rp.push(L(t('ds_front') + ' · ' + t('avg'), m => m.rpmF, COL.C), L(t('ds_front') + ' · ' + t('peak'), m => m.rpmFMax, COL.C, peak));
-  mk('#chTdRpm', 'tdRpm', rp, 'rpm');
+  if (hasM) mk('#chTdRpm', 'tdRpm', rp, 'rpm');
   mk('#chTdBatt', 'tdBatt', [
     L('SOC %', m => m.soc, COL.C, { borderWidth: 2.2 }),
     L(t('td_volt_min'), m => m.vMin, COL.D, { yAxisID: 'y2', ...peak }),
@@ -2855,7 +2868,8 @@ async function importDb(file) {
 /** Files imported by an older parser lack the per-second counters → offer a one-time re-import. */
 async function checkReimport() {
   const files = await DB.getAll('files');
-  $('#reimportBanner').style.display = files.some(f => (f.pv || 1) < CONFIG.PARSER_VERSION) ? '' : 'none';
+  UI.oldParser = files.some(f => (f.pv || 1) < CONFIG.PARSER_VERSION);
+  $('#reimportBanner').style.display = UI.oldParser ? '' : 'none';
 }
 async function rebuildDb() {
   if (!confirm(t('confirm_rebuild'))) return;
@@ -2921,7 +2935,7 @@ function renderProfiles() {
   if ($('#pfDel')) $('#pfDel').onclick = async () => { if (!confirm(t('confirm_del_profile'))) return; await DB.del('profiles', p.id); await loadProfiles(); editingProfileId = null; renderProfiles(); };
 }
 async function newProfile() {
-  const p = { ...structuredClone(XPENG_P7PLUS), id: 'p-' + Date.now().toString(36), name: 'New EV', builtin: false, columns: {}, knownColumns: [], ignoreColumns: [], vinColumn: '', modelColumn: '', timeColumn: 'timestamp' };
+  const p = { ...structuredClone(XPENG_P7PLUS), id: 'p-' + Date.now().toString(36), name: 'New EV', builtin: false, vmodels: [], columns: {}, knownColumns: [], ignoreColumns: [], vinColumn: '', modelColumn: '', timeColumn: 'timestamp' };
   await DB.put('profiles', p); await loadProfiles(); editingProfileId = p.id; renderProfiles();
 }
 

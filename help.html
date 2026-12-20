@@ -76,7 +76,7 @@ const PAGES = {
     title: 'עזרה — מנתח נתוני XPENG', lang: 'English', back: '← חזרה לאפליקציה', guide: 'מדריך עמודות',
     toc: [['what', 'מה זה'], ['start', 'התחלה'], ['profile', 'פרופיל הרכב'], ['tabs', 'הלשוניות'], ['storage', 'איפה הנתונים'], ['browsers', 'דפדפנים'], ['update', 'עדכון גרסה'], ['how', 'איך מחושב']],
     body: `
-<p class="lead">כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. הוא נבדק עד עכשיו על XPENG P7+ RWD ועל G6 Performance AWD (אחרי מתיחת הפנים, 2025). דגמים אחרים עדיין לא נבדקו, אבל אפשר להוסיף אותם מתוך קבצים אמיתיים: ראו את ה-<a href="https://github.com/yeudas/XpengDataAnalyzer#models" target="_blank" rel="noopener">README</a>. אין צורך בהתקנה או באינטרנט: הכול רץ אצלכם בדפדפן, והנתונים לא נשלחים לשום מקום.</p>
+<p class="lead">כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. הוא נבדק עד עכשיו על XPENG P7+ RWD, על G6 Performance AWD (אחרי מתיחת הפנים, 2025) ועל P7. דגמים אחרים עדיין לא נבדקו, אבל אפשר להוסיף אותם מתוך קבצים אמיתיים: ראו את ה-<a href="https://github.com/yeudas/XpengDataAnalyzer#models" target="_blank" rel="noopener">README</a>. אין צורך בהתקנה או באינטרנט: הכול רץ אצלכם בדפדפן, והנתונים לא נשלחים לשום מקום.</p>
 
 <h2 id="what">מה אפשר לראות</h2>
 <div class="panel"><ul>
@@ -98,7 +98,7 @@ const PAGES = {
 
 <h2 id="profile">בדיקה חד-פעמית: פרופיל הרכב</h2>
 <div class="panel warn"><p>בלשונית ${K('פרופילי רכב')}:</p><ul>
-  <li><b>קיבולת סוללה שמישה:</b> לכל דגם יש פרופיל משלו, והוא נבחר אוטומטית לפי קוד הדגם שבקובץ: P7+ RWD ‏74.9 קוט"ש, ‏G6 Performance AWD ‏80.8 קוט"ש. אם הסוללה שלכם שונה, עדכנו בפרופיל. הערך הזה משמש לחישוב האיבוד בזמן שינה ולבדיקה הצולבת (שגם מציגה „קיבולת שמישה משוערת” שאפשר להיעזר בה).</li>
+  <li><b>קיבולת סוללה שמישה:</b> לכל דגם יש פרופיל משלו, והוא נבחר אוטומטית לפי קוד הדגם שבקובץ: P7+ RWD ‏74.9 קוט"ש, ‏G6 Performance AWD ‏80.8 קוט"ש, ‏P7 ‏82.7 קוט"ש. דגם שלא מוכר מקבל את הפרופיל „XPENG (other model)”, ואז צריך לעדכן בו את הקיבולת. אם הסוללה שלכם שונה, עדכנו בפרופיל. הערך הזה משמש לחישוב האיבוד בזמן שינה ולבדיקה הצולבת (שגם מציגה „קיבולת שמישה משוערת” שאפשר להיעזר בה).</li>
   <li><b>אזור זמן:</b> ברירת המחדל היא <code>Asia/Jerusalem</code>. מחוץ לישראל, עדכנו.</li>
 </ul><p>דגמי XPENG אחרים כנראה יזוהו אוטומטית. אם לא, יופיע מסך שבו בוחרים איזו עמודה היא מהירות, SOC, מתח, זרם וכו'.</p></div>
 
@@ -157,7 +157,7 @@ const PAGES = {
     title: 'Help — XPENG Data Analyzer', lang: 'עברית', back: '← Back to the app', guide: 'Column guide',
     toc: [['what', 'What it does'], ['start', 'Getting started'], ['profile', 'Vehicle profile'], ['tabs', 'Tabs'], ['storage', 'Where data lives'], ['browsers', 'Browsers'], ['update', 'Updating'], ['how', 'How it is calculated']],
     body: `
-<p class="lead">A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested so far on the XPENG P7+ RWD and the G6 Performance AWD (2025 facelift). Other models are not tested yet, but can be added from real exports: see the <a href="https://github.com/yeudas/XpengDataAnalyzer#models" target="_blank" rel="noopener">README</a>. No install and no internet needed: everything runs in your browser, and your data never leaves your computer.</p>
+<p class="lead">A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested so far on the XPENG P7+ RWD, the G6 Performance AWD (2025 facelift) and the P7. Other models are not tested yet, but can be added from real exports: see the <a href="https://github.com/yeudas/XpengDataAnalyzer#models" target="_blank" rel="noopener">README</a>. No install and no internet needed: everything runs in your browser, and your data never leaves your computer.</p>
 
 <h2 id="what">What you can see</h2>
 <div class="panel"><ul>
@@ -179,7 +179,7 @@ const PAGES = {
 
 <h2 id="profile">Check once: the vehicle profile</h2>
 <div class="panel warn"><p>On the ${K('Vehicle profiles')} tab:</p><ul>
-  <li><b>Usable battery:</b> each model has its own profile, picked automatically from the model code in the file: P7+ RWD 74.9 kWh, G6 Performance AWD 80.8 kWh. If your battery differs, change it in the profile. It is used for the energy lost while asleep and for the cross-check (which also shows an “implied usable capacity” you can use as a guide).</li>
+  <li><b>Usable battery:</b> each model has its own profile, picked automatically from the model code in the file: P7+ RWD 74.9 kWh, G6 Performance AWD 80.8 kWh, P7 82.7 kWh. An unknown model gets the “XPENG (other model)” profile; set the capacity there. If your battery differs, change it in the profile. It is used for the energy lost while asleep and for the cross-check (which also shows an “implied usable capacity” you can use as a guide).</li>
   <li><b>Time zone:</b> the default is <code>Asia/Jerusalem</code>. Change it if you live elsewhere.</li>
 </ul><p>Other XPENG models are probably detected automatically. If not, a screen appears where you pick which column is speed, SOC, voltage, current, etc.</p></div>
 

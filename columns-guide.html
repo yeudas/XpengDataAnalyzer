@@ -76,7 +76,7 @@ const TABLES = [
         app: { he: 'מזהה הרכב באפליקציה.', en: 'Vehicle id in the app.' } },
       { c: 'vmodel', u: '—',
         he: 'קוד הדגם הפנימי של XPENG.', en: 'XPENG\'s internal model code.',
-        v: { he: '<code>F57a</code> (‏P7+).', en: '<code>F57a</code> (P7+).' },
+        v: { he: '<code>F57a</code> = ‏P7+, <code>F30b</code> = ‏G6 Performance, <code>E28A</code> = ‏P7.', en: '<code>F57a</code> = P7+, <code>F30b</code> = G6 Performance, <code>E28A</code> = P7.' },
         app: { he: 'מוצג ליד שם הרכב.', en: 'Shown next to the vehicle name.' } },
       { c: 'timer', u: { he: 'שניות', en: 'seconds' },
         he: 'חותמת הזמן של השורה: שניות מאז 1.1.1970 בשעון UTC (Unix time). שורה אחת בכל שנייה.', en: 'Row timestamp: seconds since 1 Jan 1970, UTC (Unix time). One row per second.',
@@ -109,7 +109,7 @@ const TABLES = [
         app: { he: 'בדיקת אמינות של המרחק; זיהוי פערים שבהם הרכב זז בלי נתונים.', en: 'Distance cross-check; detects gaps where the car moved without data.' } },
       { c: 'eps_steeringangle', u: { he: 'מעלות', en: 'degrees' }, tags: ['nv'],
         he: 'זווית ההגה, מההגה החשמלי (EPS). כנראה זווית גלגל ההגה ולא זווית הגלגלים. הסימן לא נבדק.', en: 'Steering angle, from the electric power steering (EPS). Probably the steering-wheel angle, not the road-wheel angle. Sign not verified.',
-        v: { he: 'בערך מ-516- עד 516+ (כסיבוב וחצי לכל צד). מלא רק בכ-9% מהשורות.', en: 'About −516 to +516 (about 1.5 turns each way). Filled in only ~9% of rows.' }, bad: '5773.5',
+        v: { he: 'בערך מ-516- עד 516+ (כסיבוב וחצי לכל צד). מלא רק בכ-9% מהשורות.', en: 'About −516 to +516 (about 1.5 turns each way). Filled in only ~9% of rows.' }, bad: '2496.7, 5773.5',
         app: { he: 'נשמר, לא מנותח.', en: 'Stored, not analysed.' } },
       { c: 'eps_steeringanglespd', u: { he: 'מעלות/שנייה', en: 'deg/s' }, tags: ['nv'],
         he: 'מהירות סיבוב ההגה.', en: 'Steering-wheel rotation speed.',
@@ -136,24 +136,24 @@ const TABLES = [
         v: { he: 'ריק ברכב עם הנעה אחורית (P7+ RWD). מלא ברכב עם הנעה כפולה (G6 Performance), ושם המנוע הקדמי עובד רק בדרישה גבוהה.', en: 'Empty on rear-drive cars (P7+ RWD). Filled on AWD cars (G6 Performance), where the front motor only works under high demand.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' }, bad: '49535' },
       { c: 'ipur_actrotspd', u: 'rpm',
         he: 'סיבובי המנוע האחורי. ערך שלילי = נסיעה לאחור.', en: 'Rear motor speed. Negative = driving in reverse.',
-        v: { he: 'שלילי בנסיעה לאחור; עד כ-10,000.', en: 'Negative when reversing; up to about 10,000.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' }, bad: '49535' },
+        v: { he: 'שלילי בנסיעה לאחור; עד כ-10,000. ריק ב-P7.', en: 'Negative when reversing; up to about 10,000. Empty on the P7.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' }, bad: '49535' },
       { c: 'ipuf_acttorq', u: 'Nm', he: 'מומנט המנוע הקדמי.', en: 'Front motor torque.',
         v: { he: 'ריק ברכב עם הנעה אחורית (P7+ RWD). מלא ברכב עם הנעה כפולה (G6 Performance), ושם המנוע הקדמי עובד רק בדרישה גבוהה.', en: 'Empty on rear-drive cars (P7+ RWD). Filled on AWD cars (G6 Performance), where the front motor only works under high demand.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' } },
       { c: 'ipur_acttorq', u: 'Nm',
         he: 'מומנט המנוע האחורי. חיובי = הנעה, שלילי = בלימה רגנרטיבית.', en: 'Rear motor torque. Positive = driving, negative = regenerative braking.',
-        v: { he: 'מ-269- עד 450, בצעדים של 0.25.', en: '−269 to 450, in steps of 0.25.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' } },
+        v: { he: 'מ-269- עד 450, בצעדים של 0.25. ריק ב-P7.', en: '−269 to 450, in steps of 0.25. Empty on the P7.' }, app: { he: 'הספק מכני = מומנט × סיבובים (לשונית „מנועים” וניתוח נסיעה).', en: 'Mechanical power = torque × rpm (Motors tab and trip analysis).' } },
       { c: 'ipuf_rotoracttemp', u: '°C', he: 'טמפרטורת הרוטור של המנוע הקדמי.', en: 'Front motor rotor temperature.',
         v: { he: 'ריק ברכב עם הנעה אחורית. ב-G6 Performance מדווח (מעלות שלמות).', en: 'Empty on rear-drive cars. Reported on the G6 Performance (whole degrees).' }, app: { he: '—', en: '—' } },
       { c: 'ipur_rotoracttemp', u: '°C', tags: ['empty'],
         he: 'טמפרטורת הרוטור של המנוע האחורי.', en: 'Rear motor rotor temperature.',
         v: { he: 'תמיד 0. הערוץ לא מדווח.', en: 'Always 0: the signal is not reported.' }, app: { he: '—', en: '—' } },
       { c: 'bms_battvolt', u: 'V',
-        he: 'מתח הסוללה הראשית, ממערכת ניהול הסוללה (BMS). זו פלטפורמת 800 וולט.', en: 'Main battery voltage, from the battery management system (BMS). An 800 V platform.',
+        he: 'מתח הסוללה הראשית, ממערכת ניהול הסוללה (BMS). פלטפורמת 800 וולט ב-P7+ וב-G6, ‏400 וולט ב-P7.', en: 'Main battery voltage, from the battery management system (BMS). 800 V platform on the P7+ and G6, 400 V on the P7.',
         v: { he: 'בדרך כלל 640 עד 658, ונמוך יותר תחת עומס.', en: 'Usually 640–658, lower under load.' }, bad: '0, 1023',
         app: { he: 'הספק = מתח × זרם, ומזה כל חישובי האנרגיה.', en: 'Power = voltage × current, the basis of all energy figures.' } },
       { c: 'bms_battcurr', u: 'A',
         he: 'זרם הסוללה הראשית. <b>חיובי = פריקה</b> (נסיעה, מערכות הרכב). <b>שלילי = טעינה או רגנרציה.</b>', en: 'Main battery current. <b>Positive = discharging</b> (driving, car systems). <b>Negative = charging or regeneration.</b>',
-        v: { he: 'מ-210- עד כ-+400. בחניה כשהרכב ער: ‏0.2 עד 0.5. יש בערכים „רעש” של נקודה צפה (למשל <code>0.3000000000001819</code>), כדאי לעגל.', en: '−210 to about +400. Parked and awake: 0.2–0.5. Values carry floating-point noise (e.g. <code>0.3000000000001819</code>); round them.' }, bad: '1676.7',
+        v: { he: 'מ-210- עד כ-+400. בחניה כשהרכב ער: ‏0.2 עד 0.5. יש בערכים „רעש” של נקודה צפה (למשל <code>0.3000000000001819</code>), כדאי לעגל.', en: '−210 to about +400. Parked and awake: 0.2–0.5. Values carry floating-point noise (e.g. <code>0.3000000000001819</code>); round them.' }, bad: '1676.7, 2076.7',
         app: { he: 'אנרגיה: אינטגרל של מתח × זרם. הסימן מזוהה אוטומטית.', en: 'Energy = integral of voltage × current; the sign is auto-detected.' } },
       { c: 'ldcu_chrgpwr', u: 'kW',
         he: 'הספק הטעינה בצד המטען. 0 כשהרכב לא בטעינה.', en: 'Charging power on the charger side. 0 when not charging.',
@@ -202,8 +202,8 @@ const TABLES = [
         v: { he: 'ריק תמיד.', en: 'Always empty.' }, app: { he: '—', en: '—' } },
       { c: 'rrwinposstfb', u: '—', tags: ['empty'], he: 'מצב החלון האחורי הימני.', en: 'Rear-right window position.',
         v: { he: 'ריק תמיד.', en: 'Always empty.' }, app: { he: '—', en: '—' } },
-      { c: 'rdm_tropenersts', u: '—', tags: ['empty'], he: 'מצב פתיחת תא המטען.', en: 'Trunk opener state.',
-        v: { he: 'ריק תמיד.', en: 'Always empty.' }, app: { he: '—', en: '—' } },
+      { c: 'rdm_tropenersts', u: { he: 'קוד', en: 'code' }, tags: ['nv'], he: 'מצב תא המטען.', en: 'Trunk state.',
+        v: { he: 'ריק ב-P7+ וב-G6. ב-P7 זה קוד מצב. לפי רצף השינויים: <code>1</code> = סגור, <code>2</code> = נפתח, <code>5</code> = פתוח, <code>6</code> = נסגר, <code>9</code> = הנעילה זזה.', en: 'Empty on the P7+ and G6. On the P7 it is a state code. Judging by the order of changes: <code>1</code> = closed, <code>2</code> = opening, <code>5</code> = open, <code>6</code> = closing, <code>9</code> = latch moving.' }, app: { he: 'ספירת פתיחות (מעבר ל-5).', en: 'Counts opens (change to 5).' } },
       { c: 'ldcu_tpmsprfl', u: 'kPa', he: 'לחץ האוויר בצמיג הקדמי השמאלי (TPMS).', en: 'Front-left tire pressure (TPMS).',
         v: { he: 'בצעדים של 2.75 kPa. ‏100 kPa = ‏1 בר ≈ ‏14.5 PSI.', en: 'Steps of 2.75 kPa. 100 kPa = 1 bar ≈ 14.5 psi.' }, bad: '0, 701.25',
         app: { he: 'לחץ קר יומי, לחץ חם מרבי, בדיקת דליפה.', en: 'Daily cold pressure, max hot pressure, leak check.' } },
@@ -293,10 +293,10 @@ const PROSE = {
           <tr><td><code>esp_vehspd</code></td><td>255</td><td>0–250</td></tr>
           <tr><td><code>ldcu_bms_soc_disp</code></td><td>255</td><td>0–100</td></tr>
           <tr><td><code>bms_battvolt</code></td><td>0, 1023</td><td>100–1000</td></tr>
-          <tr><td><code>bms_battcurr</code></td><td>1676.7</td><td>‎-1000–1600</td></tr>
+          <tr><td><code>bms_battcurr</code></td><td>1676.7, 2076.7</td><td>‎-1000–1600</td></tr>
           <tr><td><code>ldcu_chrgpwr</code>, <code>ldcu_dstbatdisp_dynamic</code></td><td>1638.3</td><td>0–1000 / 0–1500</td></tr>
           <tr><td><code>bms_batttempmax_gb</code>, <code>…min_gb</code></td><td>‎-40, 215</td><td>‎-39–100</td></tr>
-          <tr><td><code>eps_steeringangle</code></td><td>5773.5</td><td>‎-800–800</td></tr>
+          <tr><td><code>eps_steeringangle</code></td><td>2496.7, 5773.5</td><td>‎-800–800</td></tr>
           <tr><td><code>ldcu_tpmspr…</code></td><td>0, 701.25</td><td>100–500</td></tr>
         </table></div>
       </div>`,
@@ -373,10 +373,10 @@ const PROSE = {
           <tr><td><code>esp_vehspd</code></td><td>255</td><td>0–250</td></tr>
           <tr><td><code>ldcu_bms_soc_disp</code></td><td>255</td><td>0–100</td></tr>
           <tr><td><code>bms_battvolt</code></td><td>0, 1023</td><td>100–1000</td></tr>
-          <tr><td><code>bms_battcurr</code></td><td>1676.7</td><td>−1000–1600</td></tr>
+          <tr><td><code>bms_battcurr</code></td><td>1676.7, 2076.7</td><td>−1000–1600</td></tr>
           <tr><td><code>ldcu_chrgpwr</code>, <code>ldcu_dstbatdisp_dynamic</code></td><td>1638.3</td><td>0–1000 / 0–1500</td></tr>
           <tr><td><code>bms_batttempmax_gb</code>, <code>…min_gb</code></td><td>−40, 215</td><td>−39–100</td></tr>
-          <tr><td><code>eps_steeringangle</code></td><td>5773.5</td><td>−800–800</td></tr>
+          <tr><td><code>eps_steeringangle</code></td><td>2496.7, 5773.5</td><td>−800–800</td></tr>
           <tr><td><code>ldcu_tpmspr…</code></td><td>0, 701.25</td><td>100–500</td></tr>
         </table></div>
       </div>`,

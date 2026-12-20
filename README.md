@@ -12,7 +12,7 @@ Analyze the personal-data (GDPR) export you can request from XPENG: trips, consu
 ## English
 
 ### What it is
-A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested so far on the XPENG P7+ RWD and the G6 Performance AWD (2025 facelift) — see [Models](#models).
+A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested so far on the XPENG P7+ RWD, the G6 Performance AWD (2025 facelift) and the P7 — see [Models](#models).
 
 **What you can see:**
 - **Trips:** distance, consumption, regeneration and speeds. Plus a per-trip analysis with charts of speed, power, torque, motor rpm and battery, by time or by distance.
@@ -41,8 +41,9 @@ Supported so far — only the models whose real exports the tool was built and t
 |---|---|---|---|
 | XPENG P7+ RWD | `F57a` | 74.9 kWh | ✅ tested |
 | XPENG G6 Performance AWD (2025 facelift) | `F30b` | 80.8 kWh | ✅ tested |
+| XPENG P7 (82.7 kWh net / 86.2 gross, NCM) | `E28A` | 82.7 kWh | ✅ tested; the export has no motor data, so no motor power |
 
-**Other models and versions** (e.g. the G6 before the facelift, G6 RWD, G9, X9, P7, MONA M03) **are not tested yet.** XPENG probably uses the same export format, so they may already work: the app then uses the closest profile, and you should set your battery capacity on the “Vehicle profiles” tab. Results may be less accurate until the model is added.
+**Other models and versions** (e.g. the G6 before the facelift, G6 RWD, G9, X9, P7 with another battery, MONA M03) **are not tested yet.** XPENG probably uses the same export format, so they may already work: the app then uses the general “XPENG (other model)” profile, and you should set your battery capacity on the “Vehicle profiles” tab. Results may be less accurate until the model is added.
 
 **Help add your model:** more models can be added from real exports. Open an [issue](https://github.com/yeudas/XpengDataAnalyzer/issues) with the model, version / year and the battery capacity from the spec sheet. A sample export helps most, but it contains your car's VIN — **don't attach it to a public issue**; ask in the issue and we'll find a private way to share it.
 
@@ -74,7 +75,7 @@ These are calculations and estimates from the raw data, not official XPENG figur
 > **לא רשמי — זה לא מוצר של XPENG.** זה פרויקט עצמאי של משתמשים, שאינו קשור ל-XPENG, ואינו מאושר או נתמך על ידה. הניתוחים הם הערכות **ועלולות להיות בהם טעויות**. השתמשו בהם בזהירות. ראו „הסתייגות” בהמשך.
 
 ### מה זה
-כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. נבדק עד עכשיו על XPENG P7+ RWD ועל G6 Performance AWD (אחרי מתיחת הפנים, 2025). ראו „דגמים”.
+כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. נבדק עד עכשיו על XPENG P7+ RWD, על G6 Performance AWD (אחרי מתיחת הפנים, 2025) ועל P7. ראו „דגמים”.
 
 **מה אפשר לראות:**
 - **נסיעות:** מרחק, צריכה, רגנרציה ומהירויות. בנוסף, ניתוח של כל נסיעה בנפרד, עם גרפים של מהירות, הספק, מומנט, סיבובי מנוע וסוללה, לפי זמן או לפי ק"מ.
@@ -103,8 +104,9 @@ These are calculations and estimates from the raw data, not official XPENG figur
 |---|---|---|---|
 | XPENG P7+ RWD | `F57a` | 74.9 קוט"ש | ✅ נבדק |
 | XPENG G6 Performance AWD (אחרי מתיחת הפנים, 2025) | `F30b` | 80.8 קוט"ש | ✅ נבדק |
+| XPENG P7 (82.7 קוט"ש נטו / 86.2 ברוטו, NCM) | `E28A` | 82.7 קוט"ש | ✅ נבדק; אין בקובץ נתוני מנוע, ולכן אין הספק מנועים |
 
-**דגמים וגרסאות אחרים** (למשל G6 לפני מתיחת הפנים, G6 RWD, ‏G9, ‏X9, ‏P7, ‏MONA M03) **עדיין לא נבדקו.** סביר ש-XPENG משתמשת באותו פורמט, ולכן ייתכן שהם כבר עובדים: האפליקציה תשתמש בפרופיל הקרוב ביותר, ואז כדאי לעדכן את קיבולת הסוללה בלשונית „פרופילי רכב”. עד שהדגם יתווסף, התוצאות עלולות להיות פחות מדויקות.
+**דגמים וגרסאות אחרים** (למשל G6 לפני מתיחת הפנים, G6 RWD, ‏G9, ‏X9, ‏P7 עם סוללה אחרת, ‏MONA M03) **עדיין לא נבדקו.** סביר ש-XPENG משתמשת באותו פורמט, ולכן ייתכן שהם כבר עובדים: האפליקציה תשתמש בפרופיל הכללי „XPENG (other model)”, ואז כדאי לעדכן את קיבולת הסוללה בלשונית „פרופילי רכב”. עד שהדגם יתווסף, התוצאות עלולות להיות פחות מדויקות.
 
 **רוצים שהדגם שלכם יתווסף?** אפשר להוסיף דגמים נוספים מתוך קבצים אמיתיים. פתחו [issue](https://github.com/yeudas/XpengDataAnalyzer/issues) עם הדגם, הגרסה או שנת הייצור, וקיבולת הסוללה מהמפרט. הכי עוזר קובץ ייצוא לדוגמה, אבל יש בו את מספר השלדה (VIN) של הרכב, ולכן **אל תצרפו אותו ל-issue ציבורי**. בקשו ב-issue, ונמצא דרך פרטית להעביר אותו.
 
