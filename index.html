@@ -141,6 +141,8 @@ table.dt th.asc,table.dt th.desc{color:var(--text)}
 table.dt th.asc::after{content:" ▲";font-size:9px} table.dt th.desc::after{content:" ▼";font-size:9px}
 table.dt td.num,table.dt th.num{text-align:end;font-variant-numeric:tabular-nums}
 table.dt tr.flag td{background:rgba(240,68,56,.07)}
+table.dt tr.chg td{background:rgba(132,204,22,.09)}
+.tag.drv{border-color:var(--accent);color:var(--accent)}
 table.dt tr:hover td{background:var(--accentSoft)}
 .tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;background:var(--panel2);border:1px solid var(--line)}
 .tag.bad{border-color:var(--bad);color:var(--bad)} .tag.ok{border-color:var(--good);color:var(--good)}
@@ -835,7 +837,7 @@ const CONFIG = {
   PARKED_EVENT_MIN: 60,      // parked events shorter than this are not listed
   NIGHT_START_H: 0,          // night window (local time)
   NIGHT_END_H: 6,
-  NIGHT_AWAKE_FLAG_MIN: 60,  // flag nights with more awake minutes than this
+  NIGHT_AWAKE_FLAG_MIN: 60,  // flag nights with more minutes than this awake without driving or charging
   CHARGE_NET_KW: 0.5,        // net power into battery above this (while stopped) = Charging
   COVERAGE_GAP_H: 24,        // gaps longer than this are listed as coverage gaps
   SOC_CHART_MAX_POINTS: 5000,
@@ -1064,7 +1066,7 @@ const I18N = {
     col_start: 'Start', col_end: 'End', col_dur: 'Duration (h)', col_soc: 'SOC start → end', col_slept: 'Slept', col_awake_min: 'Awake (min)',
     act_drove: 'drove', act_charged: 'charged', flag_awake: '> {n} min awake', yes: 'yes', no: 'no',
     days_note: 'Energy is the integral of battery V×I. Asleep periods use the SOC drop × usable kWh. “Net” columns compare both methods for each calendar day.',
-    nights_note: 'Measured from 00:00 to 06:00 local time, on the morning of the second date; hours before midnight are not included. Average W includes asleep periods (SOC based). Nights with missing data are left out.',
+    nights_note: 'Measured from 00:00 to 06:00 local time, on the morning of the second date; hours before midnight are not included. Red: awake for more than 60 minutes without driving or charging. Green: the car was charging. Average W includes asleep periods (SOC based). Nights with missing data are left out.',
     events_note: 'Parked periods longer than 1 hour between drives / charges. Average W = (awake V·I energy + asleep SOC energy) ÷ duration.',
     export_csv: 'Export CSV',
     compare_intro: 'Pick two date ranges, for example before and after a software update. Nights with driving or charging are excluded from the night averages.',
@@ -1100,6 +1102,7 @@ const I18N = {
     map_files: 'Files', map_existing: 'Base on profile', map_new: '— new profile —', map_save: 'Save profile and import', map_skip: 'Skip these files', map_need: 'Choose the timestamp column.', map_sample: 'e.g.',
     no_chart: 'Chart.js was not found. Put chart.umd.min.js next to index.html.', err: 'Error: {msg}',
     // topic dashboards
+    night_awake_long: 'Awake, not driving or charging, over {n} min', night_awake_short: 'Awake up to {n} min',
     choose_model: 'Choose the model', model_unknown: 'Unknown model code ({m}). Choose your model under “Data & import” → Profile; until then a placeholder battery of {k} kWh is used.',
     model_untested: 'No real export of this model has been tested yet. Battery {k} kWh, from the spec sheet. Check the results with care.',
     model_hybrid: 'This model has a petrol range extender. The app sees only the battery ({k} kWh): fuel is not counted, and energy the generator produces can look like regeneration or charging. Consumption and charging figures are therefore not reliable.',
@@ -1189,7 +1192,7 @@ const I18N = {
     col_start: 'התחלה', col_end: 'סיום', col_dur: 'משך (שע׳)', col_soc: 'SOC התחלה ← סוף', col_slept: 'ישן', col_awake_min: 'ער (דק׳)',
     act_drove: 'נסע', act_charged: 'נטען', flag_awake: 'ער יותר מ-{n} דק׳', yes: 'כן', no: 'לא',
     days_note: 'האנרגיה היא אינטגרל של מתח×זרם הסוללה. בזמן שינה משתמשים בירידת ה-SOC × הקיבולת השמישה. עמודות „נטו” משוות בין שתי השיטות לכל יום.',
-    nights_note: 'נמדד מ-00:00 עד 06:00 לפי שעון מקומי, בבוקר של התאריך השני; השעות שלפני חצות לא נכללות. ממוצע הוואט כולל זמני שינה (לפי SOC). לילות עם נתונים חסרים אינם מוצגים.',
+    nights_note: 'נמדד מ-00:00 עד 06:00 לפי שעון מקומי, בבוקר של התאריך השני; השעות שלפני חצות לא נכללות. אדום: ער יותר מ-60 דקות בלי נסיעה ובלי טעינה. ירוק: הרכב נטען. ממוצע הוואט כולל זמני שינה (לפי SOC). לילות עם נתונים חסרים אינם מוצגים.',
     events_note: 'חניות ארוכות משעה בין נסיעות/טעינות. ממוצע וואט = (אנרגיית V·I בזמן ערות + אנרגיית SOC בזמן שינה) ÷ משך.',
     export_csv: 'ייצוא CSV',
     compare_intro: 'בחרו שני טווחי תאריכים, למשל לפני ואחרי עדכון תוכנה. לילות עם נסיעה או טעינה אינם נכללים בממוצעי הלילה.',
@@ -1225,6 +1228,7 @@ const I18N = {
     map_files: 'קבצים', map_existing: 'על בסיס פרופיל', map_new: '— פרופיל חדש —', map_save: 'שמירת הפרופיל וייבוא', map_skip: 'דילוג על הקבצים', map_need: 'בחרו את עמודת חותמת הזמן.', map_sample: 'לדוגמה',
     no_chart: 'Chart.js לא נמצא. שימו את chart.umd.min.js ליד index.html.', err: 'שגיאה: {msg}',
     // לוחות לפי נושא
+    night_awake_long: 'ער בלי נסיעה ובלי טעינה, מעל {n} דק׳', night_awake_short: 'ער עד {n} דק׳',
     choose_model: 'בחירת דגם', model_unknown: 'קוד דגם לא מוכר ({m}). בחרו את הדגם בלשונית „נתונים וייבוא”, בשדה „פרופיל”. עד אז החישוב לפי סוללה זמנית של {k} קוט״ש.',
     model_untested: 'עדיין לא נבדק קובץ אמיתי של הדגם הזה. הסוללה, {k} קוט״ש, היא לפי המפרט. בדקו את התוצאות בזהירות.',
     model_hybrid: 'לדגם הזה יש מנוע בנזין מאריך טווח. האפליקציה רואה רק את הסוללה ({k} קוט״ש): הדלק לא נספר, ואנרגיה מהגנרטור עלולה להיראות כמו רגנרציה או טעינה. לכן נתוני הצריכה והטעינה לא אמינים.',
@@ -1963,10 +1967,10 @@ function analyze(mins, P, t0, t1, fromDay, toDay) {
   for (let day = fromDay; day <= toDay; day = addDays(day, 1)) {
     const s = localToUtc(day, CONFIG.NIGHT_START_H, tz), e = localToUtc(day, CONFIG.NIGHT_END_H, tz);
     if (!N || mins[0].t > s || mins[N - 1].t < e) continue;           // need data on both sides of the window
-    let dataMin = 0, awake = 0, drove = false, charged = false, kwh = 0, missing = false;
+    let dataMin = 0, awake = 0, driveMin = 0, chargeMin = 0, drove = false, charged = false, kwh = 0, missing = false;
     for (let i = lowerBound(mins, s); i < N && mins[i].t < e; i++) {
       const m = mins[i]; dataMin++;
-      if (m.cls === 'P') { awake++; kwh += m.eOut - m.eIn; } else if (m.cls === 'D') drove = true; else charged = true;
+      if (m.cls === 'P') { awake++; kwh += m.eOut - m.eIn; } else if (m.cls === 'D') { drove = true; driveMin++; } else { charged = true; chargeMin++; }
     }
     for (const g of gaps) {
       const ov = Math.min(g.b, e) - Math.max(g.a, s);
@@ -1976,7 +1980,7 @@ function analyze(mins, P, t0, t1, fromDay, toDay) {
     }
     if (missing) continue;
     const s0 = socAt(s), s1 = socAt(e);
-    nights.push({ day, dataMin, awake, drove, charged, kwh, avgW: kwh / ((e - s) / 3600) * 1000, socStart: s0, socEnd: s1, socDrop: s0 != null && s1 != null ? s0 - s1 : null, flag: dataMin > CONFIG.NIGHT_AWAKE_FLAG_MIN });
+    nights.push({ day, dataMin, awake, driveMin, chargeMin, drove, charged, kwh, avgW: kwh / ((e - s) / 3600) * 1000, socStart: s0, socEnd: s1, socDrop: s0 != null && s1 != null ? s0 - s1 : null, flag: awake > CONFIG.NIGHT_AWAKE_FLAG_MIN });
   }
 
   // --- totals + cross-check (integral V·I vs ΔSOC × usable kWh)
@@ -2419,9 +2423,13 @@ function drawCharts(A) {
 
   UI.charts.nights = new Chart($('#chNights'), {
     type: 'bar',
-    data: { labels: A.nights.map(n => fmtNightShort(n.day)), datasets: [{ label: t('ds_awake'), data: A.nights.map(n => n.dataMin), backgroundColor: A.nights.map(n => (n.flag ? COL.bad : COL.S)) }] },
-    options: { ...base, plugins: { ...base.plugins, legend: { display: false }, tooltip: { rtl, callbacks: { title: (c) => fmtNight(A.nights[c[0].dataIndex].day), label: (c) => { const n = A.nights[c.dataIndex]; return [`${c.raw} ${t('unit_min')}`, `${nf(n.avgW, 0)} ${t('unit_w')} · ${nf(n.kwh, 2)} ${t('unit_kwh')}`]; } } } },
-      scales: { x: {}, y: { beginAtZero: true, title: { display: true, text: t('unit_min') } } } },
+    data: { labels: A.nights.map(n => fmtNightShort(n.day)), datasets: [
+      { label: t('night_awake_long', { n: CONFIG.NIGHT_AWAKE_FLAG_MIN }), data: A.nights.map(n => (n.flag ? n.awake : 0)), backgroundColor: COL.bad, stack: 's' },
+      { label: t('night_awake_short', { n: CONFIG.NIGHT_AWAKE_FLAG_MIN }), data: A.nights.map(n => (n.flag ? 0 : n.awake)), backgroundColor: COL.S, stack: 's' },
+      { label: t('seg_C'), data: A.nights.map(n => n.chargeMin), backgroundColor: COL.C, stack: 's' },
+      { label: t('seg_D'), data: A.nights.map(n => n.driveMin), backgroundColor: COL.D, stack: 's' }] },
+    options: { ...base, plugins: { ...base.plugins, tooltip: { rtl, mode: 'index', filter: (c) => c.raw > 0, callbacks: { title: (c) => (c.length ? fmtNight(A.nights[c[0].dataIndex].day) : ''), label: (c) => `${c.dataset.label}: ${c.raw} ${t('unit_min')}`, footer: (c) => { if (!c.length) return ''; const n = A.nights[c[0].dataIndex]; return `${nf(n.avgW, 0)} ${t('unit_w')} · ${nf(n.kwh, 2)} ${t('unit_kwh')}`; } } } },
+      scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, max: (CONFIG.NIGHT_END_H - CONFIG.NIGHT_START_H) * 60, title: { display: true, text: t('unit_min') } } } },
   });
 
   const data = A.socPts;
@@ -2728,9 +2736,9 @@ function renderTables() {
     { key: 'dataMin', lk: 'col_data_min', ...N(0) }, { key: 'awake', lk: 'col_awake', ...N(0) },
     { key: 'avgW', lk: 'col_avg_w', ...N(0) }, { key: 'kwh', lk: 'col_kwh_lost', ...N(2) },
     { key: 'socStart', lk: 'col_soc_start', ...N(0) }, { key: 'socEnd', lk: 'col_soc_end', ...N(0) }, { key: 'socDrop', lk: 'col_soc_drop', ...N(0) },
-    { key: 'act', lk: 'col_activity', sortVal: (r) => (r.drove ? 2 : 0) + (r.charged ? 1 : 0), fmt: (_, r) => [r.drove ? t('act_drove') : '', r.charged ? t('act_charged') : ''].filter(Boolean).map(s => `<span class="tag">${esc(s)}</span>`).join(' '), csv: (_, r) => [r.drove ? 'drove' : '', r.charged ? 'charged' : ''].filter(Boolean).join(' ') },
+    { key: 'act', lk: 'col_activity', sortVal: (r) => (r.drove ? 2 : 0) + (r.charged ? 1 : 0), fmt: (_, r) => [r.charged ? ['ok', 'act_charged', r.chargeMin] : null, r.drove ? ['drv', 'act_drove', r.driveMin] : null].filter(Boolean).map(([c, k, m]) => `<span class="tag ${c}">${esc(t(k))} ${m} ${esc(t('unit_min'))}</span>`).join(' '), csv: (_, r) => [r.drove ? `drove ${r.driveMin} min` : '', r.charged ? `charged ${r.chargeMin} min` : ''].filter(Boolean).join('; ') },
     { key: 'flag', lk: 'col_flag', sortVal: (r) => (r.flag ? 1 : 0), fmt: (v) => (v ? `<span class="tag bad">${esc(t('flag_awake', { n: CONFIG.NIGHT_AWAKE_FLAG_MIN }))}</span>` : ''), csv: (v) => (v ? 'awake>' + CONFIG.NIGHT_AWAKE_FLAG_MIN : '') },
-  ], A ? A.nights : [], (r) => (r.flag ? 'flag' : ''));
+  ], A ? A.nights : [], (r) => (r.flag ? 'flag' : r.charged ? 'chg' : ''));
   renderTable('events', [
     { key: 'a', lk: 'col_start', fmt: (v) => esc(fmtDateTime(v, tz)), csv: (v) => localStamp(v, tz) },
     { key: 'b', lk: 'col_end', fmt: (v) => esc(fmtDateTime(v, tz)), csv: (v) => localStamp(v, tz) },
