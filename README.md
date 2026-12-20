@@ -177,6 +177,7 @@ Edge ו-Chrome: הכול עובד, כולל זכירת תיקיית הנתוני
 | `columns-guide.html` | Column guide |
 | `download-guide.html`, `img/` | How to download your data from XPENG (screenshots, VIN masked) |
 | `README.txt` | Short pointer for people who downloaded the folder |
+| `version.js` | Version number and release notes, shown in the app and the help page |
 | `THIRD_PARTY_LICENSES.txt` | Licenses of Chart.js and fflate |
 
 ## License and credits

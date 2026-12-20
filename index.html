@@ -52,6 +52,9 @@ h2{font-size:17px;margin:0 0 14px;font-weight:500;letter-spacing:-.01em}
 .top{position:sticky;top:10px;z-index:6;margin:12px 16px 0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
   display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center}
 .brand{display:flex;gap:10px;align-items:center;padding-inline-start:6px}
+.ver{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;direction:ltr}
+.ver:empty{display:none}
+.ver:hover{color:var(--text);border-color:var(--line2)}
 .logo{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#6d28d9,#a78bfa);box-shadow:0 6px 18px var(--accentSoft)}
 .logo svg{width:18px;height:18px}
 .actions{display:flex;gap:8px;justify-content:flex-end}
@@ -190,7 +193,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
      LAYOUT
      ============================================================ -->
 <header class="top">
-  <div class="brand"><span class="logo" data-icon="bolt"></span><h1 data-i18n="app_title"></h1></div>
+  <div class="brand"><span class="logo" data-icon="bolt"></span><h1 data-i18n="app_title"></h1><a id="verLink" class="ver" href="help.html#releases" target="_blank" data-i18n-title="whats_new"></a></div>
   <div></div>
   <div class="actions">
     <a id="helpLink" class="icon-btn" href="help.html" target="_blank" data-i18n-title="help_link"><span class="ico" data-icon="help"></span></a>
@@ -421,6 +424,8 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 
 <!-- Chart.js: local file next to index.html (no CDN). -->
 <script src="chart.umd.min.js"></script>
+<!-- Version number + release notes (shared with help.html) -->
+<script src="version.js"></script>
 
 <!-- fflate 0.8.2 (MIT, https://github.com/101arrowz/fflate), inlined as text so the
      Blob-URL worker can include it. Not executed on the main page. -->
@@ -1103,6 +1108,7 @@ const I18N = {
     no_chart: 'Chart.js was not found. Put chart.umd.min.js next to index.html.', err: 'Error: {msg}',
     // topic dashboards
     night_awake_long: 'Awake, not driving or charging, over {n} min', night_awake_short: 'Awake up to {n} min',
+    whats_new: 'What is new in this version',
     choose_model: 'Choose the model', model_unknown: 'Unknown model code ({m}). Choose your model under “Data & import” → Profile; until then a placeholder battery of {k} kWh is used.',
     model_untested: 'No real export of this model has been tested yet. Battery {k} kWh, from the spec sheet. Check the results with care.',
     model_hybrid: 'This model has a petrol range extender. The app sees only the battery ({k} kWh): fuel is not counted, and energy the generator produces can look like regeneration or charging. Consumption and charging figures are therefore not reliable.',
@@ -1229,6 +1235,7 @@ const I18N = {
     no_chart: 'Chart.js לא נמצא. שימו את chart.umd.min.js ליד index.html.', err: 'שגיאה: {msg}',
     // לוחות לפי נושא
     night_awake_long: 'ער בלי נסיעה ובלי טעינה, מעל {n} דק׳', night_awake_short: 'ער עד {n} דק׳',
+    whats_new: 'מה חדש בגרסה הזאת',
     choose_model: 'בחירת דגם', model_unknown: 'קוד דגם לא מוכר ({m}). בחרו את הדגם בלשונית „נתונים וייבוא”, בשדה „פרופיל”. עד אז החישוב לפי סוללה זמנית של {k} קוט״ש.',
     model_untested: 'עדיין לא נבדק קובץ אמיתי של הדגם הזה. הסוללה, {k} קוט״ש, היא לפי המפרט. בדקו את התוצאות בזהירות.',
     model_hybrid: 'לדגם הזה יש מנוע בנזין מאריך טווח. האפליקציה רואה רק את הסוללה ({k} קוט״ש): הדלק לא נספר, ואנרגיה מהגנרטור עלולה להיראות כמו רגנרציה או טעינה. לכן נתוני הצריכה והטעינה לא אמינים.',
@@ -3051,6 +3058,7 @@ async function rerenderAll() {
 }
 
 async function init() {
+  if (window.APP_VERSION) $('#verLink').textContent = 'v' + window.APP_VERSION;
   applyIcons();
   enhanceDateInputs();
   setTheme(document.documentElement.dataset.theme, false);

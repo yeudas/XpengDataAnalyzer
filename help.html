@@ -48,6 +48,7 @@ td.col code{background:none;border:none;padding:0;font-size:13.5px}
 .filter{margin:10px 0;display:flex;gap:10px;align-items:center}
 .filter input{font:inherit;color:inherit;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:6px 10px;width:280px}
 @media print{header{position:static}button,.filter{display:none}body{background:#fff;color:#000}.panel,th{background:#fff}}
+h2[id]{scroll-margin-top:80px}
 ol.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
 ol.steps>li{counter-increment:s;position:relative;padding-inline-start:44px;margin:12px 0;min-height:32px}
 ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:600}
@@ -65,6 +66,8 @@ ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;to
 </header>
 <main id="content"></main>
 
+<!-- Version number + release notes (shared with index.html) -->
+<script src="version.js"></script>
 <script>
 'use strict';
 /* ============================================================
@@ -74,7 +77,7 @@ const K = (s) => `<span class="kbd">${s}</span>`;
 const PAGES = {
   he: {
     title: 'עזרה — מנתח נתוני XPENG', lang: 'English', back: '← חזרה לאפליקציה', guide: 'מדריך עמודות',
-    toc: [['what', 'מה זה'], ['start', 'התחלה'], ['profile', 'פרופיל הרכב'], ['tabs', 'הלשוניות'], ['storage', 'איפה הנתונים'], ['browsers', 'דפדפנים'], ['update', 'עדכון גרסה'], ['how', 'איך מחושב']],
+    toc: [['what', 'מה זה'], ['start', 'התחלה'], ['profile', 'פרופיל הרכב'], ['tabs', 'הלשוניות'], ['storage', 'איפה הנתונים'], ['browsers', 'דפדפנים'], ['update', 'עדכון גרסה'], ['how', 'איך מחושב'], ['releases', 'מה חדש']], news: 'מה חדש', version: 'גרסה', current: 'הגרסה הזאת',
     body: `
 <p class="lead">כלי שמנתח את קובץ הנתונים האישיים (GDPR) שאפשר לבקש מ-XPENG. הוא נבדק עד עכשיו על XPENG P7+ RWD, על G6 Performance AWD (אחרי מתיחת הפנים, 2025) ועל P7. דגמים אחרים עדיין לא נבדקו, אבל אפשר להוסיף אותם מתוך קבצים אמיתיים: ראו את ה-<a href="https://github.com/yeudas/XpengDataAnalyzer#models" target="_blank" rel="noopener">README</a>. אין צורך בהתקנה או באינטרנט: הכול רץ אצלכם בדפדפן, והנתונים לא נשלחים לשום מקום.</p>
 
@@ -155,7 +158,7 @@ const PAGES = {
   },
   en: {
     title: 'Help — XPENG Data Analyzer', lang: 'עברית', back: '← Back to the app', guide: 'Column guide',
-    toc: [['what', 'What it does'], ['start', 'Getting started'], ['profile', 'Vehicle profile'], ['tabs', 'Tabs'], ['storage', 'Where data lives'], ['browsers', 'Browsers'], ['update', 'Updating'], ['how', 'How it is calculated']],
+    toc: [['what', 'What it does'], ['start', 'Getting started'], ['profile', 'Vehicle profile'], ['tabs', 'Tabs'], ['storage', 'Where data lives'], ['browsers', 'Browsers'], ['update', 'Updating'], ['how', 'How it is calculated'], ['releases', 'What’s new']], news: 'What’s new', version: 'Version', current: 'this version',
     body: `
 <p class="lead">A tool that analyzes the personal-data (GDPR) export you can request from XPENG. Tested so far on the XPENG P7+ RWD, the G6 Performance AWD (2025 facelift) and the P7. Other models are not tested yet, but can be added from real exports: see the <a href="https://github.com/yeudas/XpengDataAnalyzer#models" target="_blank" rel="noopener">README</a>. No install and no internet needed: everything runs in your browser, and your data never leaves your computer.</p>
 
@@ -243,6 +246,12 @@ const qLang = new URLSearchParams(location.search).get('lang');   // ?lang=he / 
 if (qLang === 'he' || qLang === 'en') localStorage.setItem('evda.lang', qLang);
 let LANG = localStorage.getItem('evda.lang') === 'en' ? 'en' : 'he';
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/** "What's new" from version.js, newest first. */
+function releases(L) {
+  const R = window.APP_RELEASES || []; if (!R.length) return '';
+  const date = (d) => d.split('-').reverse().join(LANG === 'he' ? '.' : '/');
+  return `<h2 id="releases">${esc(L.news)}</h2><div class="panel">` + R.map((x, i) => `<h3>${esc(L.version)} ${esc(x.v)} <span class="muted small">· ${date(x.date)}${i ? '' : ' · ' + esc(L.current)}</span></h3><ul>${x[LANG].map(s => `<li>${esc(s)}</li>`).join('')}</ul>`).join('') + '</div>';
+}
 function render() {
   const L = PAGES[LANG];
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'he' ? 'rtl' : 'ltr';
@@ -250,7 +259,8 @@ function render() {
   document.getElementById('title').textContent = L.title;
   document.getElementById('langBtn').textContent = L.lang;
   document.getElementById('toc').innerHTML = `<a href="index.html">${esc(L.back)}</a>` + L.toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('') + `<a href="columns-guide.html">${esc(L.guide)}</a>`;
-  document.getElementById('content').innerHTML = L.body;
+  document.getElementById('content').innerHTML = L.body + releases(L);
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();   // content is built here, after the browser looked for the anchor
 }
 document.getElementById('langBtn').onclick = () => { LANG = LANG === 'he' ? 'en' : 'he'; localStorage.setItem('evda.lang', LANG); render(); };
 render();
