@@ -43,7 +43,25 @@ Supported so far — only the models whose real exports the tool was built and t
 | XPENG G6 Performance AWD (2025 facelift) | `F30b` | 80.8 kWh | ✅ tested |
 | XPENG P7 (82.7 kWh net / 86.2 gross, NCM) | `E28A` | 82.7 kWh | ✅ tested; the export has no motor data, so no motor power |
 
-**Other models and versions** (e.g. the G6 before the facelift, G6 RWD, G9, X9, P7 with another battery, MONA M03) **are not tested yet.** XPENG probably uses the same export format, so they may already work: the app then uses the general “XPENG (other model)” profile, and you should set your battery capacity on the “Vehicle profiles” tab. Results may be less accurate until the model is added.
+**Ready to choose, but not tested yet.** XPENG probably uses the same export format for these, so they may already work. The app does not know their model codes, so choose the profile yourself under “Data & import”:
+
+| Model | Battery (kWh, spec) |
+|---|---|
+| XPENG G6 RWD (2025+) | 80.8 |
+| XPENG G6 Standard Range (2024) | 66 |
+| XPENG G6 Long Range (2024) | 87.5 |
+| XPENG G9 Standard Range (2025+) | 79 |
+| XPENG G9 Long Range / AWD (2025+) | 93.1 |
+| XPENG G9 Standard Range (2023–24) | 78.2 |
+| XPENG G9 Long Range / AWD (2023–24) | 93.1 |
+| XPENG X9 Long Range | 110 |
+| XPENG L03 EV Standard Range | 58.2 |
+| XPENG L03 EV Long Range | 71.1 |
+| XPENG L03 REEV | 37.2 ⚠️ |
+
+⚠️ **L03 REEV** has a petrol range extender. The app sees only the battery: fuel is not counted, and energy from the generator can look like regeneration or charging, so its consumption and charging figures are not reliable.
+
+For any other model, use “XPENG (other model)” and set the battery capacity on the “Vehicle profiles” tab.
 
 **Help add your model:** more models can be added from real exports. Open an [issue](https://github.com/yeudas/XpengDataAnalyzer/issues) with the model, version / year and the battery capacity from the spec sheet. A sample export helps most, but it contains your car's VIN — **don't attach it to a public issue**; ask in the issue and we'll find a private way to share it.
 
@@ -106,7 +124,25 @@ These are calculations and estimates from the raw data, not official XPENG figur
 | XPENG G6 Performance AWD (אחרי מתיחת הפנים, 2025) | `F30b` | 80.8 קוט"ש | ✅ נבדק |
 | XPENG P7 (82.7 קוט"ש נטו / 86.2 ברוטו, NCM) | `E28A` | 82.7 קוט"ש | ✅ נבדק; אין בקובץ נתוני מנוע, ולכן אין הספק מנועים |
 
-**דגמים וגרסאות אחרים** (למשל G6 לפני מתיחת הפנים, G6 RWD, ‏G9, ‏X9, ‏P7 עם סוללה אחרת, ‏MONA M03) **עדיין לא נבדקו.** סביר ש-XPENG משתמשת באותו פורמט, ולכן ייתכן שהם כבר עובדים: האפליקציה תשתמש בפרופיל הכללי „XPENG (other model)”, ואז כדאי לעדכן את קיבולת הסוללה בלשונית „פרופילי רכב”. עד שהדגם יתווסף, התוצאות עלולות להיות פחות מדויקות.
+**מוכנים לבחירה, אבל עדיין לא נבדקו.** סביר ש-XPENG משתמשת באותו פורמט גם בדגמים האלה, ולכן ייתכן שהם כבר עובדים. האפליקציה לא מכירה את קודי הדגם שלהם, ולכן בוחרים את הפרופיל ידנית בלשונית „נתונים וייבוא”:
+
+| דגם | סוללה (קוט"ש, מפרט) |
+|---|---|
+| XPENG G6 RWD (2025+) | 80.8 |
+| XPENG G6 Standard Range (2024) | 66 |
+| XPENG G6 Long Range (2024) | 87.5 |
+| XPENG G9 Standard Range (2025+) | 79 |
+| XPENG G9 Long Range / AWD (2025+) | 93.1 |
+| XPENG G9 Standard Range (2023–24) | 78.2 |
+| XPENG G9 Long Range / AWD (2023–24) | 93.1 |
+| XPENG X9 Long Range | 110 |
+| XPENG L03 EV Standard Range | 58.2 |
+| XPENG L03 EV Long Range | 71.1 |
+| XPENG L03 REEV | 37.2 ⚠️ |
+
+⚠️ **ל-L03 REEV** יש מנוע בנזין מאריך טווח. האפליקציה רואה רק את הסוללה: הדלק לא נספר, ואנרגיה מהגנרטור עלולה להיראות כמו רגנרציה או טעינה. לכן נתוני הצריכה והטעינה שלו לא אמינים.
+
+לכל דגם אחר: בחרו „XPENG (other model)” ועדכנו את קיבולת הסוללה בלשונית „פרופילי רכב”.
 
 **רוצים שהדגם שלכם יתווסף?** אפשר להוסיף דגמים נוספים מתוך קבצים אמיתיים. פתחו [issue](https://github.com/yeudas/XpengDataAnalyzer/issues) עם הדגם, הגרסה או שנת הייצור, וקיבולת הסוללה מהמפרט. הכי עוזר קובץ ייצוא לדוגמה, אבל יש בו את מספר השלדה (VIN) של הרכב, ולכן **אל תצרפו אותו ל-issue ציבורי**. בקשו ב-issue, ונמצא דרך פרטית להעביר אותו.
 

@@ -227,6 +227,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
 </div>
 
 <main>
+  <div class="panel banner" id="modelBanner" style="display:none"><span id="modelBannerText"></span><button class="primary" id="modelBannerBtn" data-go="data" data-i18n="choose_model"></button></div>
   <div class="panel banner" id="reimportBanner" style="display:none">
     <span data-i18n="reimport_needed"></span>
     <button class="primary" id="rebuildBtn" data-i18n="rebuild"></button>
@@ -945,7 +946,25 @@ const XPENG_G6_PERF = { ...structuredClone(XPENG_P7PLUS), id: 'xpeng-g6-perf', n
 const XPENG_P7 = { ...structuredClone(XPENG_P7PLUS), id: 'xpeng-p7', name: 'XPENG P7', vmodels: ['E28A'], usableKWh: 82.7 };
 // Same export format but a model code we do not know: capacity is only a placeholder, the user should set it.
 const XPENG_OTHER = { ...structuredClone(XPENG_P7PLUS), id: 'xpeng-other', name: 'XPENG (other model)', vmodels: [], usableKWh: 75 };
-const DEFAULT_PROFILES = [XPENG_P7PLUS, XPENG_G6_PERF, XPENG_P7, XPENG_OTHER];
+/**
+ * Models without a sample export yet: capacity from spec sheets, model code (vmodel) unknown, so the user picks them by hand.
+ * When a real export arrives: add its code to vmodels and drop the "untested" flag.
+ * G6 2025+, G9 2025+, X9, L03: XPENG Israel brochures. G6 2024: XPENG Australia spec sheet. G9 2023-24: press (net).
+ */
+const UNTESTED_MODELS = [
+  ['xpeng-g6-rwd-25', 'XPENG G6 RWD (2025+)', 80.8],
+  ['xpeng-g6-sr-24', 'XPENG G6 Standard Range (2024)', 66],
+  ['xpeng-g6-lr-24', 'XPENG G6 Long Range (2024)', 87.5],
+  ['xpeng-g9-sr-25', 'XPENG G9 Standard Range (2025+)', 79],
+  ['xpeng-g9-lr-25', 'XPENG G9 Long Range / AWD (2025+)', 93.1],
+  ['xpeng-g9-sr-23', 'XPENG G9 Standard Range (2023-24)', 78.2],
+  ['xpeng-g9-lr-23', 'XPENG G9 Long Range / AWD (2023-24)', 93.1],
+  ['xpeng-x9-lr', 'XPENG X9 Long Range', 110],
+  ['xpeng-l03-sr', 'XPENG L03 EV Standard Range', 58.2],
+  ['xpeng-l03-lr', 'XPENG L03 EV Long Range', 71.1],
+  ['xpeng-l03-reev', 'XPENG L03 REEV (petrol range extender)', 37.2, { hybrid: true }],
+].map(([id, name, usableKWh, extra]) => ({ ...structuredClone(XPENG_P7PLUS), id, name, usableKWh, vmodels: [], untested: true, ...extra }));
+const DEFAULT_PROFILES = [XPENG_P7PLUS, XPENG_G6_PERF, XPENG_P7, ...UNTESTED_MODELS, XPENG_OTHER];
 /** Built-in profile for a model code (vmodel), if any. */
 const profileForModel = (model) => (model ? PROFILES.find(p => p.builtin && (p.vmodels || []).includes(String(model).trim())) : null);
 /** Chart / segment colours per theme (CSS colours live in the <style> variables). */
@@ -1081,6 +1100,9 @@ const I18N = {
     map_files: 'Files', map_existing: 'Base on profile', map_new: '— new profile —', map_save: 'Save profile and import', map_skip: 'Skip these files', map_need: 'Choose the timestamp column.', map_sample: 'e.g.',
     no_chart: 'Chart.js was not found. Put chart.umd.min.js next to index.html.', err: 'Error: {msg}',
     // topic dashboards
+    choose_model: 'Choose the model', model_unknown: 'Unknown model code ({m}). Choose your model under “Data & import” → Profile; until then a placeholder battery of {k} kWh is used.',
+    model_untested: 'No real export of this model has been tested yet. Battery {k} kWh, from the spec sheet. Check the results with care.',
+    model_hybrid: 'This model has a petrol range extender. The app sees only the battery ({k} kWh): fuel is not counted, and energy the generator produces can look like regeneration or charging. Consumption and charging figures are therefore not reliable.',
     no_motor: 'This car\'s export has no motor data (the rpm and torque columns are empty), so motor power cannot be calculated. Battery power is shown in the trip analysis.',
     tab_motors: 'Motors', mc_rear: 'Rear motor — peak', mc_front: 'Front motor — peak', mc_sub: '{d} kWh driving · {g} kWh regenerated', mc_regen_peak: 'peak regeneration {r} kW',
     mc_front_active: 'working {p}% of the time on the move', mc_front_none: 'No front motor, or never used',
@@ -1203,6 +1225,9 @@ const I18N = {
     map_files: 'קבצים', map_existing: 'על בסיס פרופיל', map_new: '— פרופיל חדש —', map_save: 'שמירת הפרופיל וייבוא', map_skip: 'דילוג על הקבצים', map_need: 'בחרו את עמודת חותמת הזמן.', map_sample: 'לדוגמה',
     no_chart: 'Chart.js לא נמצא. שימו את chart.umd.min.js ליד index.html.', err: 'שגיאה: {msg}',
     // לוחות לפי נושא
+    choose_model: 'בחירת דגם', model_unknown: 'קוד דגם לא מוכר ({m}). בחרו את הדגם בלשונית „נתונים וייבוא”, בשדה „פרופיל”. עד אז החישוב לפי סוללה זמנית של {k} קוט״ש.',
+    model_untested: 'עדיין לא נבדק קובץ אמיתי של הדגם הזה. הסוללה, {k} קוט״ש, היא לפי המפרט. בדקו את התוצאות בזהירות.',
+    model_hybrid: 'לדגם הזה יש מנוע בנזין מאריך טווח. האפליקציה רואה רק את הסוללה ({k} קוט״ש): הדלק לא נספר, ואנרגיה מהגנרטור עלולה להיראות כמו רגנרציה או טעינה. לכן נתוני הצריכה והטעינה לא אמינים.',
     no_motor: 'אין בקובץ של הרכב הזה נתוני מנוע (עמודות הסיבובים והמומנט ריקות), ולכן אי אפשר לחשב את הספק המנועים. הספק הסוללה מוצג בניתוח הנסיעה.',
     tab_motors: 'מנועים', mc_rear: 'מנוע אחורי — שיא', mc_front: 'מנוע קדמי — שיא', mc_sub: '{d} קוט״ש הנעה · {g} קוט״ש רגנרציה', mc_regen_peak: 'רגנרציה מרבית {r} kW',
     mc_front_active: 'פעיל ב-{p}% מזמן התנועה', mc_front_none: 'אין מנוע קדמי, או שלא הופעל',
@@ -2278,6 +2303,7 @@ function setRange(from, to) {
 
 let _anSeq = 0;
 async function refreshAnalysis() {
+  updateModelBanner();
   const v = currentVehicle();
   const seq = ++_anSeq;
   if (!v || !UI.bounds) {
@@ -2771,6 +2797,7 @@ function defaultCompareRanges() {
 async function renderDataPanel() {
   await renderFolders();
   await checkReimport();
+  updateModelBanner();
   const schemas = await DB.getAll('schemas');
   const parts = [];
   for (const v of UI.vehicles) {
@@ -2866,6 +2893,14 @@ async function importDb(file) {
   await loadProfiles(); renderProfiles(); await refreshVehicles(); await renderDataPanel(); await refreshAnalysis();
 }
 /** Files imported by an older parser lack the per-second counters → offer a one-time re-import. */
+/** Note above every tab: unknown model (ask to choose), petrol range extender, or a model nobody has tested yet. */
+function updateModelBanner() {
+  const v = currentVehicle(), P = v && vehicleProfile(v);
+  const key = !P ? null : P.id === XPENG_OTHER.id ? 'model_unknown' : P.hybrid ? 'model_hybrid' : P.untested ? 'model_untested' : null;
+  $('#modelBanner').style.display = key ? '' : 'none';
+  $('#modelBannerBtn').style.display = key === 'model_unknown' ? '' : 'none';
+  if (key) $('#modelBannerText').textContent = t(key, { m: v.model || '?', k: nf(+P.usableKWh, 1) });
+}
 async function checkReimport() {
   const files = await DB.getAll('files');
   UI.oldParser = files.some(f => (f.pv || 1) < CONFIG.PARSER_VERSION);
@@ -2968,7 +3003,7 @@ function wire() {
   });
   document.addEventListener('change', async (e) => {
     const s = e.target.closest('[data-vprof]');
-    if (s) { const v = await DB.get('vehicles', s.dataset.vprof); v.profileId = s.value; await DB.put('vehicles', v); await refreshVehicles(); await refreshAnalysis(); }
+    if (s) { const v = await DB.get('vehicles', s.dataset.vprof); if (PROFILES.some(p => p.name === v.name)) v.name = profileById(s.value).name; v.profileId = s.value; await DB.put('vehicles', v); await refreshVehicles(); await renderDataPanel(); await refreshAnalysis(); }
     const vn = e.target.closest('[data-vname]');
     if (vn && vn.value.trim()) {
       const v = await DB.get('vehicles', vn.dataset.vname);

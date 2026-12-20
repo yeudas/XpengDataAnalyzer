@@ -98,7 +98,7 @@ const PAGES = {
 
 <h2 id="profile">בדיקה חד-פעמית: פרופיל הרכב</h2>
 <div class="panel warn"><p>בלשונית ${K('פרופילי רכב')}:</p><ul>
-  <li><b>קיבולת סוללה שמישה:</b> לכל דגם יש פרופיל משלו, והוא נבחר אוטומטית לפי קוד הדגם שבקובץ: P7+ RWD ‏74.9 קוט"ש, ‏G6 Performance AWD ‏80.8 קוט"ש, ‏P7 ‏82.7 קוט"ש. דגם שלא מוכר מקבל את הפרופיל „XPENG (other model)”, ואז צריך לעדכן בו את הקיבולת. אם הסוללה שלכם שונה, עדכנו בפרופיל. הערך הזה משמש לחישוב האיבוד בזמן שינה ולבדיקה הצולבת (שגם מציגה „קיבולת שמישה משוערת” שאפשר להיעזר בה).</li>
+  <li><b>קיבולת סוללה שמישה:</b> לכל דגם יש פרופיל משלו, והוא נבחר אוטומטית לפי קוד הדגם שבקובץ: P7+ RWD ‏74.9 קוט"ש, ‏G6 Performance AWD ‏80.8 קוט"ש, ‏P7 ‏82.7 קוט"ש. לדגמים נוספים (G6, ‏G9, ‏X9, ‏L03) יש פרופיל מוכן לפי המפרט, שבוחרים ידנית ליד הרכב בלשונית ${K('נתונים וייבוא')}. לכל דגם אחר: „XPENG (other model)”, ומעדכנים בו את הקיבולת. אם הסוללה שלכם שונה, עדכנו בפרופיל. הערך הזה משמש לחישוב האיבוד בזמן שינה ולבדיקה הצולבת (שגם מציגה „קיבולת שמישה משוערת” שאפשר להיעזר בה).</li>
   <li><b>אזור זמן:</b> ברירת המחדל היא <code>Asia/Jerusalem</code>. מחוץ לישראל, עדכנו.</li>
 </ul><p>דגמי XPENG אחרים כנראה יזוהו אוטומטית. אם לא, יופיע מסך שבו בוחרים איזו עמודה היא מהירות, SOC, מתח, זרם וכו'.</p></div>
 
@@ -179,7 +179,7 @@ const PAGES = {
 
 <h2 id="profile">Check once: the vehicle profile</h2>
 <div class="panel warn"><p>On the ${K('Vehicle profiles')} tab:</p><ul>
-  <li><b>Usable battery:</b> each model has its own profile, picked automatically from the model code in the file: P7+ RWD 74.9 kWh, G6 Performance AWD 80.8 kWh, P7 82.7 kWh. An unknown model gets the “XPENG (other model)” profile; set the capacity there. If your battery differs, change it in the profile. It is used for the energy lost while asleep and for the cross-check (which also shows an “implied usable capacity” you can use as a guide).</li>
+  <li><b>Usable battery:</b> each model has its own profile, picked automatically from the model code in the file: P7+ RWD 74.9 kWh, G6 Performance AWD 80.8 kWh, P7 82.7 kWh. More models (G6, G9, X9, L03) have a ready profile from the spec sheet, which you choose next to the vehicle on the ${K('Data &amp; import')} tab. For any other model use “XPENG (other model)” and set the capacity there. If your battery differs, change it in the profile. It is used for the energy lost while asleep and for the cross-check (which also shows an “implied usable capacity” you can use as a guide).</li>
   <li><b>Time zone:</b> the default is <code>Asia/Jerusalem</code>. Change it if you live elsewhere.</li>
 </ul><p>Other XPENG models are probably detected automatically. If not, a screen appears where you pick which column is speed, SOC, voltage, current, etc.</p></div>
 
