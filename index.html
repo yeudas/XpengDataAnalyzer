@@ -1060,11 +1060,11 @@ const I18N = {
     ds_parked: 'Parked loss', ds_charged: 'Charged', ds_awake: 'Minutes with data',
     col_date: 'Date', col_km: 'km', col_km_odo: 'km (odometer)', col_kwh_drive: 'kWh driving', col_kwh_charged: 'kWh charged', col_kwh_parked: 'kWh lost parked',
     col_awake_parked: 'Awake parked (min)', col_asleep: 'Asleep (min)', col_eff: 'kWh/100 km', col_net_vi: 'Net kWh (V·I)', col_net_soc: 'Net kWh (ΔSOC)',
-    col_night: 'Night of', col_data_min: 'Minutes with data', col_awake: 'Awake parked (min)', col_avg_w: 'Avg parked W', col_kwh_lost: 'kWh lost', col_soc_start: 'SOC start %', col_soc_end: 'SOC end %', col_soc_drop: 'SOC drop %', col_activity: 'Activity', col_flag: 'Flag',
+    col_night: 'Night', col_data_min: 'Minutes with data', col_awake: 'Awake parked (min)', col_avg_w: 'Avg parked W', col_kwh_lost: 'kWh lost', col_soc_start: 'SOC start %', col_soc_end: 'SOC end %', col_soc_drop: 'SOC drop %', col_activity: 'Activity', col_flag: 'Flag',
     col_start: 'Start', col_end: 'End', col_dur: 'Duration (h)', col_soc: 'SOC start → end', col_slept: 'Slept', col_awake_min: 'Awake (min)',
     act_drove: 'drove', act_charged: 'charged', flag_awake: '> {n} min awake', yes: 'yes', no: 'no',
     days_note: 'Energy is the integral of battery V×I. Asleep periods use the SOC drop × usable kWh. “Net” columns compare both methods for each calendar day.',
-    nights_note: 'Window 00:00–06:00 local time. Average W includes asleep periods (SOC based). Nights with missing data are left out.',
+    nights_note: 'Measured from 00:00 to 06:00 local time, on the morning of the second date; hours before midnight are not included. Average W includes asleep periods (SOC based). Nights with missing data are left out.',
     events_note: 'Parked periods longer than 1 hour between drives / charges. Average W = (awake V·I energy + asleep SOC energy) ÷ duration.',
     export_csv: 'Export CSV',
     compare_intro: 'Pick two date ranges, for example before and after a software update. Nights with driving or charging are excluded from the night averages.',
@@ -1185,11 +1185,11 @@ const I18N = {
     ds_parked: 'איבוד בחניה', ds_charged: 'נטען', ds_awake: 'דקות עם נתונים',
     col_date: 'תאריך', col_km: 'ק״מ', col_km_odo: 'ק״מ (מד מרחק)', col_kwh_drive: 'קוט״ש נסיעה', col_kwh_charged: 'קוט״ש טעינה', col_kwh_parked: 'קוט״ש איבוד בחניה',
     col_awake_parked: 'ער בחניה (דק׳)', col_asleep: 'ישן (דק׳)', col_eff: 'קוט״ש/100 ק״מ', col_net_vi: 'נטו קוט״ש (V·I)', col_net_soc: 'נטו קוט״ש (ΔSOC)',
-    col_night: 'לילה של', col_data_min: 'דקות עם נתונים', col_awake: 'ער בחניה (דק׳)', col_avg_w: 'ממוצע וואט בחניה', col_kwh_lost: 'קוט״ש שאבדו', col_soc_start: 'SOC התחלה %', col_soc_end: 'SOC סוף %', col_soc_drop: 'ירידת SOC %', col_activity: 'פעילות', col_flag: 'סימון',
+    col_night: 'לילה', col_data_min: 'דקות עם נתונים', col_awake: 'ער בחניה (דק׳)', col_avg_w: 'ממוצע וואט בחניה', col_kwh_lost: 'קוט״ש שאבדו', col_soc_start: 'SOC התחלה %', col_soc_end: 'SOC סוף %', col_soc_drop: 'ירידת SOC %', col_activity: 'פעילות', col_flag: 'סימון',
     col_start: 'התחלה', col_end: 'סיום', col_dur: 'משך (שע׳)', col_soc: 'SOC התחלה ← סוף', col_slept: 'ישן', col_awake_min: 'ער (דק׳)',
     act_drove: 'נסע', act_charged: 'נטען', flag_awake: 'ער יותר מ-{n} דק׳', yes: 'כן', no: 'לא',
     days_note: 'האנרגיה היא אינטגרל של מתח×זרם הסוללה. בזמן שינה משתמשים בירידת ה-SOC × הקיבולת השמישה. עמודות „נטו” משוות בין שתי השיטות לכל יום.',
-    nights_note: 'חלון 00:00–06:00 לפי שעון מקומי. ממוצע הוואט כולל זמני שינה (לפי SOC). לילות עם נתונים חסרים אינם מוצגים.',
+    nights_note: 'נמדד מ-00:00 עד 06:00 לפי שעון מקומי, בבוקר של התאריך השני; השעות שלפני חצות לא נכללות. ממוצע הוואט כולל זמני שינה (לפי SOC). לילות עם נתונים חסרים אינם מוצגים.',
     events_note: 'חניות ארוכות משעה בין נסיעות/טעינות. ממוצע וואט = (אנרגיית V·I בזמן ערות + אנרגיית SOC בזמן שינה) ÷ משך.',
     export_csv: 'ייצוא CSV',
     compare_intro: 'בחרו שני טווחי תאריכים, למשל לפני ואחרי עדכון תוכנה. לילות עם נסיעה או טעינה אינם נכללים בממוצעי הלילה.',
@@ -1342,6 +1342,10 @@ const fmtDateTime = (ts, tz) => dfmt({ year: 'numeric', month: '2-digit', day: '
 const fmtShortDT = (ts, tz) => dfmt({ month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }, tz).format(new Date(ts * 1000));
 function dayDate(day) { const [y, m, d] = day.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); }
 const fmtDay = (day) => dfmt({ weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit' }, 'UTC').format(dayDate(day));
+/** A night is stored under its morning date; show both dates: 26–27.11, or 30.11–01.12 across months. */
+const fmtNightShort = (day) => { const p = addDays(day, -1), a = fmtDayShort(p); return (p.slice(0, 7) === day.slice(0, 7) ? a.slice(0, 2) : a) + '–' + fmtDayShort(day); };
+/** With weekdays and year; the dates are isolated as left-to-right text (\u2066…\u2069) for Hebrew. */
+const fmtNight = (day) => { const wd = (d) => weekdayName(dayDate(d).getUTCDay()); return `${wd(addDays(day, -1))}–${wd(day)} \u2066${fmtNightShort(day)}${LANG === 'he' ? '.' : '/'}${day.slice(0, 4)}\u2069`; };
 const fmtDayShort = (day) => dfmt({ month: '2-digit', day: '2-digit' }, 'UTC').format(dayDate(day));
 
 // Time zone offsets via Intl, cached per hour (handles DST).
@@ -2415,8 +2419,8 @@ function drawCharts(A) {
 
   UI.charts.nights = new Chart($('#chNights'), {
     type: 'bar',
-    data: { labels: A.nights.map(n => fmtDayShort(n.day)), datasets: [{ label: t('ds_awake'), data: A.nights.map(n => n.dataMin), backgroundColor: A.nights.map(n => (n.flag ? COL.bad : COL.S)) }] },
-    options: { ...base, plugins: { ...base.plugins, legend: { display: false }, tooltip: { rtl, callbacks: { title: (c) => fmtDay(A.nights[c[0].dataIndex].day), label: (c) => { const n = A.nights[c.dataIndex]; return [`${c.raw} ${t('unit_min')}`, `${nf(n.avgW, 0)} ${t('unit_w')} · ${nf(n.kwh, 2)} ${t('unit_kwh')}`]; } } } },
+    data: { labels: A.nights.map(n => fmtNightShort(n.day)), datasets: [{ label: t('ds_awake'), data: A.nights.map(n => n.dataMin), backgroundColor: A.nights.map(n => (n.flag ? COL.bad : COL.S)) }] },
+    options: { ...base, plugins: { ...base.plugins, legend: { display: false }, tooltip: { rtl, callbacks: { title: (c) => fmtNight(A.nights[c[0].dataIndex].day), label: (c) => { const n = A.nights[c.dataIndex]; return [`${c.raw} ${t('unit_min')}`, `${nf(n.avgW, 0)} ${t('unit_w')} · ${nf(n.kwh, 2)} ${t('unit_kwh')}`]; } } } },
       scales: { x: {}, y: { beginAtZero: true, title: { display: true, text: t('unit_min') } } } },
   });
 
@@ -2720,7 +2724,7 @@ function renderTables() {
     { key: 'eff', lk: 'col_eff', ...N(1) }, { key: 'net', lk: 'col_net_vi', ...N(2) }, { key: 'netSoc', lk: 'col_net_soc', ...N(2) },
   ], A ? A.days : []);
   renderTable('nights', [
-    { key: 'day', lk: 'col_night', fmt: (v) => esc(fmtDay(v)) },
+    { key: 'day', lk: 'col_night', fmt: (v) => esc(fmtNight(v)), csv: (v) => `${addDays(v, -1)} / ${v}` },
     { key: 'dataMin', lk: 'col_data_min', ...N(0) }, { key: 'awake', lk: 'col_awake', ...N(0) },
     { key: 'avgW', lk: 'col_avg_w', ...N(0) }, { key: 'kwh', lk: 'col_kwh_lost', ...N(2) },
     { key: 'socStart', lk: 'col_soc_start', ...N(0) }, { key: 'socEnd', lk: 'col_soc_end', ...N(0) }, { key: 'socDrop', lk: 'col_soc_drop', ...N(0) },
